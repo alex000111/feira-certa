@@ -3,18 +3,112 @@
 // e devolve os itens em JSON para o app. Só busca sites de Sefaz.
 
 const SEFAZ = /(^|\.)(sefaz|fazenda|sef|sefa|sefin|set|svrs)\.[a-z]{2}\.gov\.br$|(^|\.)nfce\.[a-z.]+\.gov\.br$/i;
+const SYNC_CODE = /^[A-Z0-9_-]{4,32}$/;
+const MAX_SYNC_BYTES = 262144;
+const SYNC_TTL = 180 * 86400; // 180 dias sem uso
+
+function mergeMap(a = {}, b = {}, del = {}) {
+  const out = {};
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  for (const k of keys) {
+    const dt = del[k] || 0;
+    const va = a[k], vb = b[k];
+    const ta = va ? (va.mod || va.data || va.criado || 1) : 0;
+    const tb = vb ? (vb.mod || vb.data || vb.criado || 1) : 0;
+    const best = tb >= ta ? vb : va;
+    const bestT = Math.max(ta, tb);
+    if (best && bestT > dt) out[k] = best;
+  }
+  return out;
+}
+
+function mergeHist(a = [], b = [], del = {}) {
+  const m = new Map();
+  for (const x of [...a, ...b]) {
+    if (!x || !x.id) continue;
+    if ((del['h:' + x.id] || 0) >= (x.data || 1)) continue;
+    const cur = m.get(x.id);
+    if (!cur || (x.data || 0) > (cur.data || 0)) m.set(x.id, x);
+  }
+  return [...m.values()].sort((x, y) => (y.data || 0) - (x.data || 0)).slice(0, 40);
+}
+
+function mergeModelos(a = [], b = [], del = {}) {
+  const m = new Map();
+  for (const x of [...a, ...b]) {
+    if (!x || !x.id) continue;
+    const t = x.mod || x.criado || 1;
+    if ((del['m:' + x.id] || 0) >= t) continue;
+    const cur = m.get(x.id);
+    if (!cur || t >= (cur.mod || cur.criado || 0)) m.set(x.id, x);
+  }
+  return [...m.values()].slice(0, 20);
+}
+
+function mergeSync(prev, next) {
+  const p = prev || {};
+  const n = next || {};
+  const now = Date.now();
+  const cutoff = now - 60 * 86400 * 1000;
+  const del = {};
+  for (const src of [p.del || {}, n.del || {}]) {
+    for (const [k, v] of Object.entries(src)) {
+      if (typeof v === 'number' && v > cutoff) del[k] = Math.max(del[k] || 0, v);
+    }
+  }
+  const metaAt = Math.max(p.metaAt || 0, n.metaAt || 0);
+  const meta = (n.metaAt || 0) >= (p.metaAt || 0) ? (n.meta ?? null) : (p.meta ?? null);
+  return {
+    items: mergeMap(p.items, n.items, del),
+    prices: mergeMap(p.prices, n.prices, del),
+    hist: mergeHist(p.hist, n.hist, del),
+    modelos: mergeModelos(p.modelos, n.modelos, del),
+    meta,
+    metaAt,
+    del,
+    updatedAt: now,
+  };
+}
 
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
     const cors = {
       'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, PUT, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
       'Content-Type': 'application/json; charset=utf-8',
     };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const responder = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: cors });
 
-    const alvo = new URL(req.url).searchParams.get('url');
+    const reqUrl = new URL(req.url);
+    const syncMatch = reqUrl.pathname.match(/^\/sync\/([^/]+)$/);
+    if (syncMatch) {
+      if (!env || !env.FEIRA_SYNC) return responder({ erro: 'Sincronização não configurada no servidor.' }, 503);
+      const code = decodeURIComponent(syncMatch[1]).trim().toUpperCase();
+      if (!SYNC_CODE.test(code)) return responder({ erro: 'Código da família inválido (use 4 a 32 letras ou números).' }, 400);
+      const key = 'fam:' + code;
+
+      if (req.method === 'GET') {
+        const cur = await env.FEIRA_SYNC.get(key, 'json');
+        return responder({ ok: true, code, data: cur || null, updatedAt: cur ? cur.updatedAt || 0 : 0 });
+      }
+      if (req.method === 'PUT') {
+        const raw = await req.text();
+        if (raw.length > MAX_SYNC_BYTES) return responder({ erro: 'Dados muito grandes para sincronizar.' }, 413);
+        let body;
+        try { body = JSON.parse(raw); } catch { return responder({ erro: 'JSON inválido.' }, 400); }
+        const cur = await env.FEIRA_SYNC.get(key, 'json');
+        const merged = mergeSync(cur, body);
+        const out = JSON.stringify(merged);
+        if (out.length > MAX_SYNC_BYTES) return responder({ erro: 'Limite de armazenamento do grupo atingido.' }, 413);
+        await env.FEIRA_SYNC.put(key, out, { expirationTtl: SYNC_TTL });
+        return responder({ ok: true, code, data: merged, updatedAt: merged.updatedAt });
+      }
+      return responder({ erro: 'Método não permitido.' }, 405);
+    }
+
+    const alvo = reqUrl.searchParams.get('url');
     if (!alvo) return responder({ erro: 'Mande o endereço do QR code em ?url=' }, 400);
     let u;
     try { u = new URL(alvo); } catch { return responder({ erro: 'Endereço inválido' }, 400); }

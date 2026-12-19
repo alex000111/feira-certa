@@ -15,7 +15,18 @@ UA = {"User-Agent": "Mozilla/5.0 (Feira Certa, app pessoal de lista de compras)"
 BRT = timezone(timedelta(hours=-3))
 SAIDA = Path(__file__).with_name("precos.json")
 
-UNIDADE = {"cada", "kg", "unidade", "a granel", "un", "pacote", "pct"}
+UNIDADE_SO = {"cada", "unidade", "un", "un."}
+MEDIDAS = {"kg", "g", "gr", "mg", "ml", "l", "lt", "litro", "litros", "un", "und", "pct", "pacote"}
+
+
+def limpar_texto(s, cortar_fim=False):
+    s = re.sub(r"\s+", " ", s or "").strip(" -–—/,.:;*•")
+    # Junta unidades soltas coladas a números: "500 g" -> "500g", "1 Kg" -> "1kg", "500 mL" -> "500ml"
+    s = re.sub(r"\b(\d+(?:[.,]\d+)?)\s*(kg|g|ml|mg)\b", lambda m: m.group(1) + m.group(2).lower(), s, flags=re.I)
+    s = re.sub(r"\b(\d+(?:[.,]\d+)?)\s*l\b", lambda m: m.group(1) + "L", s, flags=re.I)
+    if cortar_fim:
+        s = re.sub(r"(?:\s+(?:ou|e|de|da|do|dos|das|com|sem|para|por|tipo))+$", "", s, flags=re.I).strip(" -–—/,.:;")
+    return s
 
 
 def get(url):
@@ -85,18 +96,60 @@ def ler_pdf(dados):
                     min(cand, key=lambda a: (a["x0"] - cx) ** 2 + (a["top"] - cy) ** 2)["nome"].append(w)
             for a in ancoras:
                 ax0, atop, abot, axr = a["x0"], a["top"], a["bot"], a["xr"]
-                nome_ws = a["nome"]
+                nome_ws = sorted(a["nome"], key=lambda w: (round(w["top"] / 4), w["x0"]))
                 unid = [w["text"].lower() for w in ws if ax0 - 5 <= w["x0"] <= axr + 25 and atop <= w["top"] <= abot + 18]
                 un = "kg" if "kg" in unid else "un"
-                ws_ = [w for w in nome_ws if w["text"] not in ("R$", "RS", "|", "De", "Por") and w["text"].lower() not in UNIDADE]
-                if not ws_:
+                # Preserva "kg"/"ml"/"g"/"l" quando vêm logo depois de um número (ex.: "1 kg", "500 ml")
+                ws_ = []
+                for idx, w in enumerate(nome_ws):
+                    tx = w["text"]
+                    tl = tx.lower()
+                    if tx in ("R$", "RS", "|", "De", "Por", "DE", "POR"):
+                        continue
+                    if tl in UNIDADE_SO:
+                        continue
+                    if tl in ("kg", "pacote", "pct") and not (idx > 0 and re.fullmatch(r"\d+(?:[.,]\d+)?", nome_ws[idx - 1]["text"])):
+                        continue
+                    ws_.append(w)
+                a["ws_"] = ws_
+                a["un"] = un
+                a["txt_full"] = " ".join(w["text"] for w in ws_)
+
+            # Detecta pares varejo + atacado/clube no mesmo quadrinho (ex.: "a partir de 3 un" / "leve 3")
+            atacado_usado = set()
+            for idx_a, a in enumerate(ancoras):
+                if idx_a in atacado_usado or not a["ws_"]:
                     continue
-                maior = max(round(w["size"]) for w in ws_)
+                maior = max(round(w["size"]) for w in a["ws_"])
                 linhas = lambda xs: " ".join(w["text"] for w in sorted(xs, key=lambda w: (round(w["top"] / 4), w["x0"])))
-                nome = linhas([w for w in ws_ if round(w["size"]) >= maior])
-                tam = linhas([w for w in ws_ if round(w["size"]) < maior])
-                if re.search(r"[A-Za-zÀ-ú]{3}", nome):
-                    itens.append({"nome": nome.strip(), "tamanho": tam.strip(), "un": un, "valor": a["valor"]})
+                nome = limpar_texto(linhas([w for w in a["ws_"] if round(w["size"]) >= maior]), cortar_fim=True)
+                tam = limpar_texto(linhas([w for w in a["ws_"] if round(w["size"]) < maior]), cortar_fim=False)
+                if not re.search(r"[A-Za-zÀ-ú]{3}", nome):
+                    continue
+                # Procura âncora vizinha imediatamente abaixo/ao lado que seja preço de atacado do mesmo item
+                atq = None
+                for idx_b, b in enumerate(ancoras):
+                    if idx_b == idx_a or idx_b in atacado_usado:
+                        continue
+                    if b["valor"] >= a["valor"] or b["valor"] < a["valor"] * 0.45:
+                        continue
+                    perto_x = abs(b["x0"] - a["x0"]) <= 115
+                    perto_y = -20 <= (b["top"] - a["bot"]) <= 70 or abs(b["top"] - a["top"]) <= 35
+                    if not (perto_x and perto_y):
+                        continue
+                    ctx_b = " ".join(w["text"] for w in ws if min(a["x0"], b["x0"]) - 90 <= w["x0"] <= max(a["xr"], b["xr"]) + 30
+                                     and min(a["top"], b["top"]) - 15 <= w["top"] <= max(a["bot"], b["bot"]) + 24)
+                    m_min = re.search(r"(?:a\s+partir\s+de|acima\s+de|leve|min(?:imo)?\.?|cx\.?\s*c/?)\s*(\d{1,2})\b", ctx_b, re.I)
+                    if m_min and len(b["txt_full"]) < 26:
+                        qtd_min = int(m_min.group(1))
+                        if 2 <= qtd_min <= 48:
+                            atq = {"min": qtd_min, "valor": b["valor"]}
+                            atacado_usado.add(idx_b)
+                            break
+                item = {"nome": nome, "tamanho": tam, "un": a["un"], "valor": a["valor"]}
+                if atq:
+                    item["atacado"] = atq
+                itens.append(item)
     return [i for i in itens if 0.2 <= i["valor"] <= 3000]
 
 
