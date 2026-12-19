@@ -8,10 +8,9 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 BASE = "https://ofertas.novoatacarejo.com"
-LOJAS = [  # id usado no app  ->  cidade/loja no site de ofertas
-    {"id": "paulista", "nome": "Paulista Centro", "estado": "pe", "cidade": "paulista", "loja": "paulista-centro"},
-    {"id": "doisirmaos", "nome": "Dois Irmãos", "estado": "pe", "cidade": "recife", "loja": "dois-irmaos"},
-]
+CIDADES = ["paulista", "recife"]  # todas as lojas dessas cidades
+# ids antigos do app (preços que elas já anotaram continuam valendo)
+ID_APP = {"paulista-centro": "paulista", "dois-irmaos": "doisirmaos"}
 UA = {"User-Agent": "Mozilla/5.0 (Feira Certa, app pessoal de lista de compras)"}
 BRT = timezone(timedelta(hours=-3))
 SAIDA = Path(__file__).with_name("precos.json")
@@ -103,31 +102,35 @@ def ler_pdf(dados):
 
 def main():
     agora = datetime.now(BRT)
-    pdfs, saida = {}, {"atualizado": agora.isoformat(timespec="minutes"), "lojas": {}}
-    for loja in LOJAS:
-        encs = api(f"/encartes/{loja['estado']}/{loja['cidade']}/{loja['loja']}?marca=MA")
-        produtos, lista = {}, []
-        for e in encs:
-            fim = datetime.strptime(e["validade"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=BRT)
-            ini = datetime.strptime(e["inicio"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=BRT)
-            if fim < agora or not e["arquivo"].lower().endswith(".pdf"):
+    pdfs = {}
+    saida = {"versao": 2, "atualizado": agora.isoformat(timespec="minutes"), "encartes": {}, "lojas": {}}
+    for cidade in CIDADES:
+        for lj in api(f"/cidades/{cidade}/lojas"):
+            if lj.get("marca") not in (None, "MA"):
                 continue
-            arq = e["arquivo"]
-            if arq not in pdfs:
-                try:
-                    pdfs[arq] = ler_pdf((get(f"{BASE}/api-proxy.php?file={urllib.parse.quote(arq, safe='')}")))
-                except Exception as err:  # um encarte com problema não derruba os outros
-                    print("Falhou", e["descricao"], err, file=sys.stderr)
-                    pdfs[arq] = []
-            lista.append({"descricao": e["descricao"], "inicio": ini.isoformat(), "validade": fim.isoformat(), "itens": len(pdfs[arq])})
-            for p in pdfs[arq]:
-                chave = (p["nome"].lower(), p["tamanho"].lower())
-                # se o mesmo produto aparece em dois encartes, fica o mais barato
-                if chave not in produtos or p["valor"] < produtos[chave]["valor"]:
-                    produtos[chave] = {**p, "encarte": e["descricao"], "inicio": ini.isoformat(), "validade": fim.isoformat()}
-        saida["lojas"][loja["id"]] = {"nome": loja["nome"], "encartes": lista, "produtos": sorted(produtos.values(), key=lambda p: p["nome"])}
-        print(f"{loja['nome']}: {len(lista)} encartes, {len(produtos)} produtos")
-    SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
+            idsite = lj["idloja"]
+            idapp = ID_APP.get(idsite.lower(), idsite.lower())
+            nome = re.sub(r"^Novo Atacarejo\s*", "", lj.get("nome_exibicao") or idsite).strip() or idsite
+            usados = []
+            for e in api(f"/encartes/pe/{cidade}/{idsite}?marca=MA"):
+                fim = datetime.strptime(e["validade"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=BRT)
+                ini = datetime.strptime(e["inicio"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=BRT)
+                arq = e["arquivo"]
+                if fim < agora or not arq.lower().endswith(".pdf"):
+                    continue
+                if arq not in pdfs:
+                    try:
+                        pdfs[arq] = ler_pdf(get(f"{BASE}/api-proxy.php?file={urllib.parse.quote(arq, safe='')}"))
+                    except Exception as err:  # um encarte com problema não derruba os outros
+                        print("Falhou", e["descricao"], err, file=sys.stderr)
+                        pdfs[arq] = []
+                    saida["encartes"][arq] = {"descricao": e["descricao"], "inicio": ini.isoformat(), "validade": fim.isoformat(),
+                                              "produtos": sorted(pdfs[arq], key=lambda p: p["nome"])}
+                usados.append(arq)
+            saida["lojas"][idapp] = {"nome": nome, "cidade": cidade, "endereco": lj.get("endereco", ""), "encartes": usados}
+            print(f"{nome}: {len(usados)} encartes")
+    print(f"{len(saida['encartes'])} encartes diferentes, {sum(len(e['produtos']) for e in saida['encartes'].values())} produtos")
+    SAIDA.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":
