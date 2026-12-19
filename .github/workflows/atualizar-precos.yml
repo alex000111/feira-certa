@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar leitor de PDF
-        run: pip install -q pdfplumber==0.11.4
+        run: pip install -q pdfplumber==0.11.11
       - name: Baixar encartes e gerar precos.json
         run: python3 atualizar_precos.py
       - name: Salvar se mudou
