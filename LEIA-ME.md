@@ -17,8 +17,9 @@ Paulista Centro (`paulista/paulista-centro`) e Dois Irmãos (`recife/dois-irmaos
 
 ## Rodar o robô à mão
 
-Precisa de Python 3 e do `pdftotext` (poppler):
+Precisa de Python 3 e do pdfplumber:
 
+    pip install pdfplumber
     python atualizar_precos.py
 
 ## Hospedar grátis no GitHub Pages
@@ -30,8 +31,9 @@ Precisa de Python 3 e do `pdftotext` (poppler):
 
 ## Limites
 
-- Os preços dos encartes são lidos do texto do PDF; nomes podem sair embaralhados
-  e algum preço pode sair trocado. Na loja vale a etiqueta.
+- Os preços dos encartes são lidos pela posição no PDF: cada preço fica com o nome
+  do mesmo quadrinho. Os nomes podem vir com uma palavra a mais ou a menos.
+  Na loja vale a etiqueta.
 - Encartes de Paulista Centro e Dois Irmãos costumam ser os mesmos (região metropolitana);
   a diferença entre lojas vem dos preços que vocês anotam na gôndola.
 - A lista fica salva em cada aparelho. Para compartilhar ao vivo entre celulares,

@@ -1,9 +1,9 @@
 """Feira Certa: baixa os encartes das lojas e gera precos.json para o app.
 
 Roda sozinho todo dia (GitHub Actions) ou à mão:  python atualizar_precos.py
-Precisa do programa `pdftotext` (pacote poppler-utils).
+Precisa do pacote Python `pdfplumber` (pip install pdfplumber).
 """
-import json, re, subprocess, sys, tempfile, urllib.parse, urllib.request
+import json, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -16,9 +16,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Feira Certa, app pessoal de lista de compras)"
 BRT = timezone(timedelta(hours=-3))
 SAIDA = Path(__file__).with_name("precos.json")
 
-PRECO = re.compile(r"(\d{1,4})\s*,\s*(\d{2})(?!\d)(?!\s?(?:kg|g|ml|l|lt)\b)", re.I)  # "1,02Kg" é tamanho, não preço
 UNIDADE = {"cada", "kg", "unidade", "a granel", "un", "pacote", "pct"}
-TAMANHO = re.compile(r"\d\s*(g|kg|ml|l|un|rolos?|folhas?|x\d+)\b|\|", re.I)
 
 
 def get(url):
@@ -31,62 +29,75 @@ def api(endpoint):
     return d.get("data") or []
 
 
-def texto_pdf(dados):
-    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
-        f.write(dados)
-    out = subprocess.run(["pdftotext", "-raw", "-enc", "UTF-8", f.name, "-"], capture_output=True, text=True, encoding="utf-8")
-    Path(f.name).unlink(missing_ok=True)
-    return out.stdout
-
-
-def montar(linhas, valor):
-    """Transforma as linhas de um bloco do encarte em {nome, tamanho, un}."""
-    nome, tam, un = [], [], "un"
-    for l in linhas:
-        b = l.strip().lower()
-        if b in UNIDADE:
-            if b in ("kg", "a granel"):
-                un = "kg"
-            continue
-        (tam if TAMANHO.search(l) else nome).append(l.replace("|", " ").strip())
-    n = re.sub(r"\s+", " ", " ".join(nome))
-    n = re.sub(r"(^|\s)(R\$|RS|Cada)(?=\s|$)", " ", n)
-    n = re.sub(r"\s+", " ", n).strip(" -|")
-    if len(n) < 3 or not re.search(r"[A-Za-zÀ-ú]{3}", n):
-        return None
-    return {"nome": n, "tamanho": re.sub(r"\s+", " ", " ".join(tam)).strip(), "un": un, "valor": valor}
-
-
-def ler_encarte(txt):
-    """Lê o texto do PDF. Cada produto é um bloco separado por 'R$'.
-    Em alguns encartes o preço vem no fim do bloco (seguido de 'Cada'/'kg');
-    em outros vem logo antes do 'R$' do produto seguinte."""
-    linhas = [l.strip() for l in txt.splitlines()]
-    linhas = [l for l in linhas if l and len(l) <= 60]  # tira o texto legal do rodapé
-    itens, cur, pendente = [], [], None
-    for k, l in enumerate(linhas):
-        if l == "R$":
-            cur = []
-            continue
-        m = PRECO.search(l)
-        if not m:
-            cur.append(l)
-            continue
-        valor = float(f"{m.group(1)}.{m.group(2)}")
-        resto = (l[: m.start()] + " " + l[m.end():]).strip()
-        prox = linhas[k + 1] if k + 1 < len(linhas) else ""
-        if prox == "R$":  # preço antes do produto
-            if pendente is not None and cur:
-                it = montar(cur + ([resto] if resto else []), pendente)
-                it and itens.append(it)
-            cur, pendente = [], valor
-        else:  # preço depois do produto
-            it = montar(cur + ([resto] if resto else []), valor)
-            it and itens.append(it)
-            cur = []
-    if pendente is not None and cur:
-        it = montar(cur, pendente)
-        it and itens.append(it)
+def ler_pdf(dados):
+    """Lê o encarte pela POSIÇÃO das palavras: cada preço grande fica com o
+    nome escrito à esquerda dele, na mesma altura (mesmo quadrinho)."""
+    import io, pdfplumber
+    itens = []
+    with pdfplumber.open(io.BytesIO(dados)) as pdf:
+        for pg in pdf.pages:
+            ws = [w for w in pg.extract_words(extra_attrs=["size"]) if w["top"] < pg.height * 0.95]
+            usados, ancoras = set(), []
+            for w in ws:
+                m = re.fullmatch(r"(\d{1,4}),(\d{2})", w["text"])
+                if w["size"] >= 16 and m:  # "7,58" numa palavra só
+                    grupo, inteiro, cent = [w], m.group(1), m.group(2)
+                elif w["size"] >= 16 and re.fullmatch(r"\d{1,4}", w["text"]):
+                    # "7" grande + ",58" (ou "," e "58") menor logo à direita
+                    viz = sorted([v for v in ws if v is not w and id(v) not in usados
+                                  and w["x1"] - 3 <= v["x0"] <= w["x1"] + 45
+                                  and w["top"] - 6 <= v["top"] <= w["bottom"]
+                                  and re.fullmatch(r",\d{2}|,|\d{2}", v["text"])], key=lambda v: v["x0"])
+                    t = "".join(v["text"] for v in viz[:2])
+                    m2 = re.match(r",(\d{2})", t)
+                    if not m2:
+                        continue
+                    grupo = [w] + viz[: 1 if viz[0]["text"].startswith(",") and len(viz[0]["text"]) == 3 else 2]
+                    inteiro, cent = w["text"], m2.group(1)
+                else:
+                    continue
+                if any(id(g) in usados for g in grupo):
+                    continue
+                for g in grupo:
+                    usados.add(id(g))
+                ancoras.append({"valor": float(f"{inteiro}.{cent}"), "grupo": grupo})
+            if not ancoras:
+                continue
+            # o texto legal do rodapé começa em "Ofertas válidas..."
+            legal = min([w["top"] for i, w in enumerate(ws[:-1]) if w["text"] == "Ofertas" and ws[i + 1]["text"].startswith("válid")] or [pg.height])
+            linhas_pg = {}
+            for w in ws:
+                linhas_pg.setdefault(round(w["top"] / 3), []).append(w)
+            # linhas compridas de letra miúda no pé da página também são texto legal
+            legal = min([legal] + [l[0]["top"] for l in linhas_pg.values() if len(l) >= 12 and l[0]["top"] > pg.height * 0.6])
+            for a in ancoras:
+                g = a["grupo"]
+                a["x0"], a["top"], a["bot"], a["xr"] = min(w["x0"] for w in g), min(w["top"] for w in g), max(w["bottom"] for w in g), max(w["x1"] for w in g)
+                a["nome"] = []
+            # cada palavra vai para o preço cujo quadrinho a contém (nome à esquerda
+            # ou acima-à-esquerda do preço); havendo dois, o canto mais próximo
+            for w in ws:
+                if id(w) in usados or w["top"] >= legal or w["size"] >= 16:
+                    continue
+                cx, cy = (w["x0"] + w["x1"]) / 2, (w["top"] + w["bottom"]) / 2
+                cand = [a for a in ancoras if a["x0"] - 130 <= w["x0"] and w["x1"] <= a["xr"] + 5
+                        and a["top"] - 60 <= w["top"] <= a["bot"] + 28]
+                if cand:
+                    min(cand, key=lambda a: (a["x0"] - cx) ** 2 + (a["top"] - cy) ** 2)["nome"].append(w)
+            for a in ancoras:
+                ax0, atop, abot, axr = a["x0"], a["top"], a["bot"], a["xr"]
+                nome_ws = a["nome"]
+                unid = [w["text"].lower() for w in ws if ax0 - 5 <= w["x0"] <= axr + 25 and atop <= w["top"] <= abot + 18]
+                un = "kg" if "kg" in unid else "un"
+                ws_ = [w for w in nome_ws if w["text"] not in ("R$", "RS", "|", "De", "Por") and w["text"].lower() not in UNIDADE]
+                if not ws_:
+                    continue
+                maior = max(round(w["size"]) for w in ws_)
+                linhas = lambda xs: " ".join(w["text"] for w in sorted(xs, key=lambda w: (round(w["top"] / 4), w["x0"])))
+                nome = linhas([w for w in ws_ if round(w["size"]) >= maior])
+                tam = linhas([w for w in ws_ if round(w["size"]) < maior])
+                if re.search(r"[A-Za-zÀ-ú]{3}", nome):
+                    itens.append({"nome": nome.strip(), "tamanho": tam.strip(), "un": un, "valor": a["valor"]})
     return [i for i in itens if 0.2 <= i["valor"] <= 3000]
 
 
@@ -104,7 +115,7 @@ def main():
             arq = e["arquivo"]
             if arq not in pdfs:
                 try:
-                    pdfs[arq] = ler_encarte(texto_pdf(get(f"{BASE}/api-proxy.php?file={urllib.parse.quote(arq, safe='')}")))
+                    pdfs[arq] = ler_pdf((get(f"{BASE}/api-proxy.php?file={urllib.parse.quote(arq, safe='')}")))
                 except Exception as err:  # um encarte com problema não derruba os outros
                     print("Falhou", e["descricao"], err, file=sys.stderr)
                     pdfs[arq] = []
