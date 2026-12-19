@@ -38,3 +38,17 @@ Precisa de Python 3 e do pdfplumber:
   a diferença entre lojas vem dos preços que vocês anotam na gôndola.
 - A lista fica salva em cada aparelho. Para compartilhar ao vivo entre celulares,
   o próximo passo é ligar um banco de dados (ex.: Supabase).
+
+## Leitor automático da nota fiscal (pasta `leitor-nota`)
+
+O navegador não pode abrir a página da Sefaz sozinho, então um servidorzinho grátis na Cloudflare faz isso:
+o app manda o endereço do QR code, o servidor busca a nota na Sefaz e devolve os itens.
+Ele só aceita endereços de sites de Sefaz e não guarda nada.
+
+Para ligar:
+1. Crie uma conta grátis em https://dash.cloudflare.com/sign-up
+2. No terminal, dentro da pasta `leitor-nota`: `npx wrangler login` e depois `npx wrangler deploy`
+3. Copie o endereço que aparecer (algo como `https://feira-certa-nota.SEU-NOME.workers.dev`)
+   e coloque em `const NOTA_API=''` no `index.html`.
+
+Sem isso o app continua funcionando: ele abre a nota e ela copia e cola o texto.

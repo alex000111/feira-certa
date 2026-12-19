@@ -403,6 +403,8 @@ const QUICK=['Arroz','Feijão','Café','Açúcar','Óleo','Leite','Ovos','Frango
 
 /* ---------- dados ---------- */
 const KEY='feiracerta.v1';
+// Leitor de nota fiscal (pasta leitor-nota). Vazio = ela copia e cola a página da nota.
+const NOTA_API='';
 let R={items:{},prices:{},hist:[]},D=null,S=R;
 let fotoVal=null,loja='paulista',mercado=false,editing=null,lastDel=null,fonteImp='panfleto';
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.items){R=S={items:d.items||{},prices:d.prices||{},hist:d.hist||[]};loja=d.loja||loja;mercado=!!d.mercado}}catch(e){}
@@ -768,11 +770,26 @@ $('qrf').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;toast('Procurando o QR code…');
   try{const u=await lerQR(f);
     if(!u||!/^https?:\/\//i.test(u)){$('qrres').innerHTML='<p class="note">Não achei o QR code na foto. Tente chegar mais perto, com o código inteiro e bem iluminado.</p>';return}
+    if(NOTA_API&&await notaAuto(u))return;
     const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Abrir a nota no site da Sefaz';
     $('qrres').innerHTML='<div class="qrok"><b>QR code lido.</b><br></div>';$('qrres').firstChild.append(a,Object.assign(document.createElement('div'),{textContent:'Na página da nota, segure o dedo no texto, toque em “Selecionar tudo”, depois em “Copiar”, volte aqui e cole na caixa abaixo.'}));
     toast('QR code lido');
   }catch(err){toast('Não consegui ler o QR code agora ('+err.message+').')}
 });
+async function notaAuto(u){
+  $('qrres').innerHTML='<div class="qrok">Buscando os itens da nota na Sefaz…</div>';
+  try{
+    const r=await fetch(NOTA_API+'?url='+encodeURIComponent(u)),n=await r.json();
+    if(!r.ok||!n.itens||!n.itens.length)throw new Error(n.erro||'sem itens');
+    const end=(n.loja+' '+n.endereco).toUpperCase(),l=/DOIS\s*IRM|BR.?101/.test(end)?'doisirmaos':/PAULISTA/.test(end)?'paulista':null;
+    if(l)$('imploja').value=l;
+    $('imptxt').value=n.itens.map(i=>i.nome+' '+i.unit.toFixed(2).replace('.',',')).join('\n');prevImp();
+    const dt=n.data?new Date(n.data).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'';
+    const ok=n.conferido?`<br>✓ Conferido: ${n.itens.length} itens, a soma bate com o total da nota (${brl(n.total)}).`:(n.total!=null?`<br><span class="warn">A soma dos itens (${brl(n.soma)}) não bate com o total da nota (${brl(n.total)}). Confira a lista antes de salvar.</span>`:'');
+    $('qrres').innerHTML=`<div class="qrok"><b>Nota lida${l?' · '+lojaNome(l):''}${dt?' · '+dt:''}</b>${ok}<br>Toque em <b>Salvar</b> embaixo pra guardar os preços.</div>`;
+    toast(n.itens.length+' itens da nota');return true;
+  }catch(e){$('qrres').innerHTML='';toast('Não deu pra buscar a nota sozinho ('+e.message+'). Use o link.');return false}
+}
 function validadeDoTexto(t){
   const hoje=new Date();let best=null,m;const re=/(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{2,4}))?/g;
   while(m=re.exec(t)){const d=+m[1],mo=+m[2];let y=m[3]?+m[3]:hoje.getFullYear();if(y<100)y+=2000;if(mo<1||mo>12||d<1||d>31)continue;
