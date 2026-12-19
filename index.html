@@ -74,7 +74,7 @@ header{background:var(--band);color:#fff;padding-top:max(12px,env(safe-area-inse
   .top{padding-block:12px 10px}
   .logo-btn{width:62px;height:62px}
   .brand p{font-size:14.5px}
-  .seg{width:fit-content;min-width:560px;grid-template-columns:repeat(4,minmax(130px,auto))}
+  .seg{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:720px){
   .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -88,6 +88,7 @@ header{background:var(--band);color:#fff;padding-top:max(12px,env(safe-area-inse
 /* grade */
 main{padding-block:18px 36px}
 .grid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(320px,1fr);gap:20px;align-items:start}
+.col-main{display:grid;gap:18px;min-width:0}
 section.card,details.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--sh)}
 @media(max-width:900px){
   main{padding-block:14px 28px}
@@ -115,8 +116,9 @@ section.card,details.card{background:var(--card);border:1px solid var(--line);bo
 
 .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;margin:16px 0 8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
 .listhead h2{font-size:clamp(22px,4vw,26px)}
-.listhead .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.toggle{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:13.5px;border:1.5px solid var(--line);border-radius:999px;padding:0 13px 0 6px;min-height:40px;background:var(--soft)}
+.listhead .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.listhead .acts .btn.sm{padding:0 11px;font-size:13px}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:0 12px 0 6px;min-height:40px;background:var(--soft)}
 .toggle span{width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;transition:background .2s;flex:none}
 .toggle span::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
 .toggle[aria-pressed=true]{border-color:var(--red);background:light-dark(#f0e2ff,#2e184c);color:var(--redd)}
@@ -214,10 +216,14 @@ details.fold[open]>summary h2::after{transform:rotate(180deg)}
 aside{display:grid;gap:18px}
 @media(min-width:901px){aside{position:sticky;top:16px}}
 @media(max-width:900px){
-  .grid>section.card{order:0}
-  aside{display:contents}
-  .total{order:-1}
-  aside>section.card{order:1}
+  .col-main,aside{display:contents}
+  .total{order:-2}
+  #sec-lista{order:-1}
+  .cmp{order:0}
+  #sec-ofertas{order:1}
+  #sec-lancar{order:2}
+  #histw{order:3}
+  details.fold{order:4}
 }
 .total{background:var(--band);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden;border:1px solid #ffc5313b;box-shadow:0 14px 32px -16px #0009}
 .total::before{content:"";position:absolute;right:-36px;top:-44px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#7dd3fc28,transparent 70%);pointer-events:none}
@@ -278,7 +284,7 @@ textarea{min-height:110px;resize:vertical}
 .prev b{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* preços */
-.prices{margin-top:18px}
+.prices{margin-top:0}
 .ph{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .ph h2{font-size:clamp(22px,4vw,28px)}
 .ph .two{margin:0;flex:1 1 280px;max-width:480px;width:100%}
@@ -469,28 +475,53 @@ dialog h3{font-size:23px;margin-bottom:8px}
 
 <main class="wrap">
   <div class="grid">
-    <section class="card" aria-labelledby="t-lista">
-      <form class="add" id="addf" autocomplete="off">
-        <div class="sugw">
-          <input id="addi" placeholder="Produto: arroz, café…" aria-label="Adicionar item" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false">
-          <div id="sug" role="listbox" hidden></div>
+    <div class="col-main">
+      <section class="card" id="sec-lista" aria-labelledby="t-lista">
+        <form class="add" id="addf" autocomplete="off">
+          <div class="sugw">
+            <input id="addi" placeholder="Produto: arroz, café…" aria-label="Adicionar item" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false">
+            <div id="sug" role="listbox" hidden></div>
+          </div>
+          <button class="btn" type="submit">Pôr</button>
+        </form>
+        <div class="quick" id="quick"></div>
+        <div class="listhead">
+          <h2 id="t-lista">Lista da feira</h2>
+          <div class="acts">
+            <button class="toggle" id="mercado" aria-pressed="false"><span></span>Modo mercado</button>
+            <button class="btn alt sm" id="modelos">Modelos</button>
+            <button class="btn alt sm" id="nova">Concluir feira</button>
+            <button class="btn alt sm" id="share">Enviar no WhatsApp</button>
+            <button class="btn alt sm" id="ajuda">Como funciona?</button>
+          </div>
         </div>
-        <button class="btn" type="submit">Pôr</button>
-      </form>
-      <div class="quick" id="quick"></div>
-      <div class="listhead">
-        <h2 id="t-lista">Lista da feira</h2>
-        <div class="acts">
-          <button class="toggle" id="mercado" aria-pressed="false"><span></span>Modo mercado</button>
-          <button class="btn alt sm" id="modelos">Modelos</button>
-          <button class="btn alt sm" id="nova">Concluir feira</button>
-          <button class="btn alt sm" id="share">Enviar no WhatsApp</button>
-          <button class="btn alt sm" id="ajuda">Como funciona?</button>
+        <div id="lista"></div>
+        <input type="file" id="camf" accept="image/*" capture="environment" hidden>
+      </section>
+
+      <section class="card prices" id="sec-ofertas" aria-labelledby="t-ofertas">
+        <div class="ph">
+          <div><h2 id="t-ofertas">Ofertas dos encartes</h2><p class="note" style="margin:4px 0 0" id="onote">Puxadas do site de ofertas da loja escolhida. Toque em + para pôr na lista.</p></div>
+          <div class="two">
+            <input class="f" id="obusca" type="search" placeholder="Buscar oferta" aria-label="Buscar oferta">
+            <select class="f" id="oenc" aria-label="Encarte"><option value="">Todos os encartes</option></select>
+          </div>
         </div>
-      </div>
-      <div id="lista"></div>
-      <input type="file" id="camf" accept="image/*" capture="environment" hidden>
-    </section>
+        <div id="olist"></div>
+        <button class="btn alt sm" id="omais" hidden style="margin-top:10px">Mostrar mais</button>
+      </section>
+
+      <section class="card prices hist" id="histw" hidden aria-labelledby="t-hist">
+        <h2 id="t-hist" style="font-size:26px;margin-bottom:6px">Feiras anteriores</h2>
+        <div id="hist"></div>
+      </section>
+
+      <details class="card prices fold">
+        <summary><h2 id="t-precos">Preços que vocês anotaram</h2><p class="note" style="margin:4px 0 0">Último preço visto em cada loja, de onde veio e há quanto tempo.</p></summary>
+        <input class="f" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto" style="margin:12px 0">
+        <div class="scroll"><table><thead id="pth"><tr><th>Produto</th><th>Paulista</th><th>Dois Irmãos</th><th>Várzea</th><th></th></tr></thead><tbody id="ptab"></tbody></table></div>
+      </details>
+    </div>
 
     <aside>
       <div class="total" aria-live="polite">
@@ -516,7 +547,7 @@ dialog h3{font-size:23px;margin-bottom:8px}
         <h3>Qual loja sai mais em conta</h3>
         <div id="cmp"></div>
       </section>
-      <section class="card">
+      <section class="card" id="sec-lancar">
         <h3 style="font-size:20px">Lançar preços</h3>
         <div class="tabs" role="group" aria-label="Origem">
           <button id="tb-p" aria-pressed="true">Panfleto</button>
@@ -542,29 +573,6 @@ dialog h3{font-size:23px;margin-bottom:8px}
       </section>
     </aside>
   </div>
-
-  <section class="card prices hist" id="histw" hidden aria-labelledby="t-hist">
-    <h2 id="t-hist" style="font-size:30px;margin-bottom:6px">Feiras anteriores</h2>
-    <div id="hist"></div>
-  </section>
-
-  <details class="card prices fold">
-    <summary><h2 id="t-precos">Preços que vocês anotaram</h2><p class="note" style="margin:4px 0 0">Último preço visto em cada loja, de onde veio e há quanto tempo.</p></summary>
-    <input class="f" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto" style="margin:12px 0">
-    <div class="scroll"><table><thead id="pth"><tr><th>Produto</th><th>Paulista</th><th>Dois Irmãos</th><th>Várzea</th><th></th></tr></thead><tbody id="ptab"></tbody></table></div>
-  </details>
-
-  <section class="card prices" aria-labelledby="t-ofertas">
-    <div class="ph">
-      <div><h2 id="t-ofertas">Ofertas dos encartes</h2><p class="note" style="margin:4px 0 0" id="onote">Puxadas do site de ofertas da loja escolhida. Toque em + para pôr na lista.</p></div>
-      <div class="two">
-        <input class="f" id="obusca" type="search" placeholder="Buscar oferta" aria-label="Buscar oferta">
-        <select class="f" id="oenc" aria-label="Encarte"><option value="">Todos os encartes</option></select>
-      </div>
-    </div>
-    <div id="olist"></div>
-    <button class="btn alt sm" id="omais" hidden style="margin-top:10px">Mostrar mais</button>
-  </section>
 </main>
 <footer class="wrap">Os preços vêm dos encartes públicos do site de ofertas da loja (lidos automaticamente, podem ter erro de leitura) e do que vocês lançam: panfleto, nota fiscal ou gôndola. Na loja, vale o preço da etiqueta.</footer>
 
