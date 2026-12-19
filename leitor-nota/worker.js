@@ -45,6 +45,20 @@ function mergeModelos(a = [], b = [], del = {}) {
   return [...m.values()].slice(0, 20);
 }
 
+function mergeMembros(a = {}, b = {}) {
+  const out = {};
+  const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+  for (const k of keys) {
+    const va = a?.[k], vb = b?.[k];
+    const ta = va ? (va.visto || 0) : 0;
+    const tb = vb ? (vb.visto || 0) : 0;
+    const best = tb >= ta ? vb : va;
+    if (best && best.nome) out[k] = best;
+  }
+  const entries = Object.entries(out).sort((x, y) => (y[1].visto || 0) - (x[1].visto || 0)).slice(0, 15);
+  return Object.fromEntries(entries);
+}
+
 function mergeSync(prev, next) {
   const p = prev || {};
   const n = next || {};
@@ -63,6 +77,7 @@ function mergeSync(prev, next) {
     prices: mergeMap(p.prices, n.prices, del),
     hist: mergeHist(p.hist, n.hist, del),
     modelos: mergeModelos(p.modelos, n.modelos, del),
+    membros: mergeMembros(p.membros, n.membros),
     meta,
     metaAt,
     del,
