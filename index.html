@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Feira Certa</title>
-<meta name="claude:search" content="App de lista de compras para a feira, instalável no celular. Monte a lista e veja o preço de cada item em duas lojas, com as ofertas dos encartes atualizadas automaticamente e uma busca de ofertas para pôr na lista. Lança preços por foto da etiqueta, foto ou print do panfleto e texto da nota fiscal, e o modo mercado soma o carrinho. Parecido com um app de lista de supermercado com comparador de preços.">
+<meta name="claude:search" content="App de lista de compras para a feira, instalável no celular. Digite e escolha o produto nas sugestões, veja o preço em duas lojas lado a lado e descubra onde a feira sai mais barata, com as ofertas dos encartes atualizadas sozinhas. Lê preço por foto da etiqueta, panfleto e QR code da nota fiscal, guarda as feiras anteriores e envia a lista pelo WhatsApp. Parecido com um app de lista de supermercado com comparador de preços.">
 <meta name="theme-color" content="#6a1fb0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -59,8 +59,8 @@ section.card{background:var(--card);border:1px solid var(--line);border-radius:2
 .btn{border:0;background:var(--red);color:#fff;font-weight:800;border-radius:14px;padding:0 18px;min-height:48px}
 .btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px}
-.quick{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-.quick button{flex:none;border:1px dashed var(--line);background:none;border-radius:999px;padding:0 14px;min-height:38px;color:var(--mut);font-weight:700}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 4px}
+.quick button{border:1px dashed var(--line);background:none;border-radius:999px;padding:0 14px;min-height:38px;color:var(--mut);font-weight:700}
 .quick button:hover{border-color:var(--red);color:var(--redd)}
 
 .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
@@ -106,6 +106,43 @@ section.card{background:var(--card);border:1px solid var(--line);border-radius:2
 .empty svg{width:120px;height:120px;display:block;margin:0 auto 10px}
 .empty h3{color:var(--ink);font-size:24px;margin-bottom:6px}
 
+[hidden]{display:none!important}
+/* busca com sugestões */
+.sugw{position:relative;flex:1}
+.sugw input{width:100%}
+#sug{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -14px #0006;z-index:5;overflow:hidden}
+#sug button{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:8px 14px;min-height:50px}
+#sug button:first-child{border-top:0}
+#sug button:hover,#sug button.on{background:var(--soft)}
+#sug b{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+#sug small{display:block;color:var(--mut);font-size:13px;line-height:1.3;margin-top:2px}
+#sug small strong{color:var(--ink)}
+.lj{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.lj button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:3px 10px;min-height:40px;font-size:13px;font-weight:800;text-align:left;line-height:1.2}
+.lj button span{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.lj button.cheap{background:var(--hl);color:var(--hlink);border-color:transparent}
+.lj button[aria-pressed=true]{border:2px solid var(--red)}
+.lj button[aria-pressed=true]::after{content:" ✓";color:var(--redd)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0}
+.stepper button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--soft);font-size:26px;font-weight:800}
+.stepper input{width:90px;text-align:center;font:800 28px "Baloo 2",sans-serif;border:2px solid var(--line);border-radius:14px;background:var(--card);min-height:52px}
+.uns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.uns button{border:2px solid var(--line);background:none;border-radius:999px;min-height:40px;padding:0 14px;font-weight:800}
+.uns button[aria-pressed=true]{border-color:var(--red);background:var(--soft);color:var(--redd)}
+.qp{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.qp span{background:var(--soft);border-radius:10px;padding:4px 10px}
+.help dt{font-weight:800;margin-top:12px}.help dd{margin:2px 0 0;color:var(--mut)}
+.hist details{border-top:1px solid var(--line);padding:10px 0}
+.hist summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-weight:800;min-height:40px;align-items:center}
+.hist summary span{color:var(--mut);font-weight:600;font-size:14px}
+.hist ul{margin:6px 0 10px;padding-left:18px;color:var(--mut);font-size:14px}
+details.fold>summary{cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2::after{content:" ▾";font-size:20px;color:var(--mut)}
+details.fold[open]>summary h2::after{content:" ▴"}
+.qrok{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.qrok a{display:inline-flex;align-items:center;min-height:40px;font-weight:800;color:var(--redd)}
+
 /* resumo */
 aside{display:grid;gap:18px}
 @media(min-width:901px){aside{position:sticky;top:16px}}
@@ -122,6 +159,7 @@ aside{display:grid;gap:18px}
 .cmp .ln.win .tr i{background:var(--yel);opacity:1}
 .cmp .ln b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .cmp p{margin:10px 0 0;font-size:15px}
+.cmp .ln.mix .tr i{background:var(--leaf)}
 .note{font-size:13px;color:var(--mut);margin:8px 0 0}
 
 /* importar */
@@ -159,8 +197,8 @@ td.best strong{background:var(--hl);color:var(--hlink);border-radius:6px;padding
 .toast.on{transform:translateX(-50%) translateY(0)}
 .toast button{border:0;background:var(--yel);color:#3a1a00;border-radius:10px;min-height:40px;padding:0 12px;font-weight:800}
 .toast button:empty{display:none}
-.of{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.of b{display:block;line-height:1.3}.of small{display:block;color:var(--mut);font-size:13px}
+.of{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.of b{display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.of small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .of strong{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .of .add1{width:44px;height:44px;border-radius:12px;border:0;background:var(--red);color:#fff;font-size:24px;font-weight:800;line-height:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -218,7 +256,10 @@ dialog h3{font-size:24px;margin-bottom:8px}
   <div class="grid">
     <section class="card" aria-labelledby="t-lista">
       <form class="add" id="addf" autocomplete="off">
-        <input id="addi" placeholder="Adicionar: 2 kg tomate, café 250g…" aria-label="Adicionar item" enterkeyhint="done">
+        <div class="sugw">
+          <input id="addi" placeholder="Digite um produto: arroz, café…" aria-label="Adicionar item" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false">
+          <div id="sug" role="listbox" hidden></div>
+        </div>
         <button class="btn" type="submit">Pôr</button>
       </form>
       <div class="quick" id="quick"></div>
@@ -226,8 +267,9 @@ dialog h3{font-size:24px;margin-bottom:8px}
         <h2 id="t-lista">Lista da feira</h2>
         <div class="acts">
           <button class="toggle" id="mercado" aria-pressed="false"><span></span>Modo mercado</button>
-          <button class="btn alt sm" id="nova">Nova feira</button>
-          <button class="btn alt sm" id="share">Enviar lista</button>
+          <button class="btn alt sm" id="nova">Concluir feira</button>
+          <button class="btn alt sm" id="share">Enviar no WhatsApp</button>
+          <button class="btn alt sm" id="ajuda">Como funciona?</button>
         </div>
       </div>
       <div id="lista"></div>
@@ -254,9 +296,12 @@ dialog h3{font-size:24px;margin-bottom:8px}
         <p class="note" id="imphelp" style="margin-top:0">Uma linha por produto, com o preço no fim. Ex.: <b>Arroz 5kg 24,90</b></p>
         <div class="two">
           <div><label for="imploja">Loja</label><select class="f" id="imploja"></select></div>
-          <div><label for="impate">Válido até</label><input class="f" type="date" id="impate"></div>
+          <div id="atew"><label for="impate">Válido até</label><input class="f" type="date" id="impate"></div>
         </div>
         <label for="imptxt" class="sr">Texto</label>
+        <button class="btn alt sm foto" id="qrbtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h2v2h-2ZM18 18h2v2h-2ZM14 18h2v2h-2ZM18 14h2v2h-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ler QR code da nota fiscal</button>
+        <input type="file" id="qrf" accept="image/*" capture="environment" hidden>
+        <div id="qrres"></div>
         <button class="btn alt sm foto" id="panbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Ler foto ou print do panfleto</button>
         <input type="file" id="panf" accept="image/*" hidden>
         <textarea id="imptxt" placeholder="Café 250g 14,99&#10;Óleo de soja 900ml 6,79&#10;Sabonete 85g R$ 1,99"></textarea>
@@ -269,13 +314,16 @@ dialog h3{font-size:24px;margin-bottom:8px}
     </aside>
   </div>
 
-  <section class="card prices" aria-labelledby="t-precos">
-    <div class="ph">
-      <div><h2 id="t-precos">Preços conhecidos</h2><p class="note" style="margin:4px 0 0">Último preço visto em cada loja, de onde veio e há quanto tempo.</p></div>
-      <input class="f" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
-    </div>
-    <div class="scroll"><table><thead><tr><th>Produto</th><th>Paulista</th><th>Dois Irmãos</th><th></th></tr></thead><tbody id="ptab"></tbody></table></div>
+  <section class="card prices hist" id="histw" hidden aria-labelledby="t-hist">
+    <h2 id="t-hist" style="font-size:30px;margin-bottom:6px">Feiras anteriores</h2>
+    <div id="hist"></div>
   </section>
+
+  <details class="card prices fold">
+    <summary><h2 id="t-precos" style="font-size:30px">Preços que vocês anotaram</h2><p class="note" style="margin:4px 0 0">Último preço visto em cada loja, de onde veio e há quanto tempo.</p></summary>
+    <input class="f" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto" style="margin:12px 0">
+    <div class="scroll"><table><thead><tr><th>Produto</th><th>Paulista</th><th>Dois Irmãos</th><th></th></tr></thead><tbody id="ptab"></tbody></table></div>
+  </details>
 
   <section class="card prices" aria-labelledby="t-ofertas">
     <div class="ph">
@@ -300,6 +348,29 @@ dialog h3{font-size:24px;margin-bottom:8px}
     <button class="btn alt sm" id="dlgimp">Restaurar deste texto</button>
     <button class="btn sm" id="dlgx">Fechar</button>
   </div>
+</dialog>
+<dialog id="qdlg" aria-labelledby="qnome">
+  <h3 id="qnome">Produto</h3>
+  <div class="qp" id="qprecos"></div>
+  <div class="stepper"><button id="qmenos" aria-label="Menos">−</button><input id="qqtd" inputmode="decimal" value="1" aria-label="Quantidade"><button id="qmais" aria-label="Mais">+</button></div>
+  <div class="uns" id="quns" role="group" aria-label="Unidade"></div>
+  <div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end">
+    <button class="btn alt sm" id="qcancel">Cancelar</button>
+    <button class="btn" id="qok">Pôr na lista</button>
+  </div>
+</dialog>
+<dialog id="hdlg" aria-labelledby="ht">
+  <h3 id="ht">Como funciona</h3>
+  <dl class="help">
+    <dt>Montar a lista</dt><dd>Comece a digitar e toque no produto que aparecer. Depois é só dizer a quantidade.</dd>
+    <dt>Preço nas duas lojas</dt><dd>Cada item mostra o preço em Paulista e em Dois Irmãos. O mais barato fica em amarelo. Toque numa loja pra escolher onde comprar aquele item.</dd>
+    <dt>Qual loja sai mais em conta</dt><dd>Soma a feira toda em cada loja e diz qual sai mais barata. Também mostra quanto daria escolhendo o mais barato de cada item.</dd>
+    <dt>Modo mercado</dt><dd>Ligue quando estiver na loja. Ao marcar um item como pego, o app pede o preço da etiqueta (dá pra tirar foto) e vai somando o carrinho.</dd>
+    <dt>Concluir feira</dt><dd>Quando terminar, toque aqui. A feira fica guardada em “Feiras anteriores”, com o total, e a lista é desmarcada pra próxima vez.</dd>
+    <dt>Enviar no WhatsApp</dt><dd>Abre o WhatsApp com a lista pronta pra mandar pra quem você quiser.</dd>
+    <dt>Preços dos encartes</dt><dd>São atualizados sozinhos 4 vezes por dia a partir dos encartes das lojas. Na loja, vale o preço da etiqueta.</dd>
+  </dl>
+  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn sm" id="hx">Entendi</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"><span id="toastm"></span><button id="toastb"></button></div>
 
@@ -332,11 +403,11 @@ const QUICK=['Arroz','Feijão','Café','Açúcar','Óleo','Leite','Ovos','Frango
 
 /* ---------- dados ---------- */
 const KEY='feiracerta.v1';
-let R={items:{},prices:{}},D=null,S=R;
+let R={items:{},prices:{},hist:[]},D=null,S=R;
 let fotoVal=null,loja='paulista',mercado=false,editing=null,lastDel=null,fonteImp='panfleto';
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.items){R=S={items:d.items||{},prices:d.prices||{}};loja=d.loja||loja;mercado=!!d.mercado}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.items){R=S={items:d.items||{},prices:d.prices||{},hist:d.hist||[]};loja=d.loja||loja;mercado=!!d.mercado}}catch(e){}
 const save=()=>{if(S!==R)return;try{localStorage.setItem(KEY,JSON.stringify({...R,loja,mercado}))}catch(e){$('sync').textContent='Não consegui salvar neste aparelho'}};
-const savePref=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');localStorage.setItem(KEY,JSON.stringify({items:R.items,prices:R.prices,...d,loja,mercado}))}catch(e){}};
+const savePref=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');localStorage.setItem(KEY,JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,...d,loja,mercado}))}catch(e){}};
 
 const priceId=(nome,l)=>slug(nome)+'--'+l;
 function setPrice(nome,l,valor,fonte,ate){
@@ -389,22 +460,22 @@ function render(){
   $('mercado').setAttribute('aria-pressed',mercado);
   $('demo').hidden=S===R;
   const items=Object.values(S.items).sort((a,b)=>a.criado-b.criado);
-  const outra=LOJAS.find(l=>l.id!==loja).id;
   if(!items.length){
-    $('lista').innerHTML=`<div class="empty"><svg><use href="#logo"/></svg><h3>Lista vazia</h3><p>Escreva um item acima ou toque nos atalhos.<br>Quer ver como fica cheia?</p><button class="btn" id="verdemo">Ver um exemplo</button></div>`;
+    $('lista').innerHTML=`<div class="empty"><svg><use href="#logo"/></svg><h3>Lista vazia</h3><p>Digite um produto acima ou toque nos atalhos.<br>Quer ver como fica cheia?</p><button class="btn" id="verdemo">Ver um exemplo</button></div>`;
   }else{
     const g={};items.forEach(i=>(g[i.cat]=g[i.cat]||[]).push(i));
-    $('lista').innerHTML=ORD.filter(c=>g[c]).map(c=>`<div class="cat">${c}</div>`+g[c].sort((a,b)=>a.feito-b.feito).map(i=>rowHtml(i,outra)).join('')).join('');
+    $('lista').innerHTML=ORD.filter(c=>g[c]).map(c=>`<div class="cat">${c}</div>`+g[c].sort((a,b)=>a.feito-b.feito).map(rowHtml).join('')).join('');
   }
-  resumo(items,outra);
+  atalhos();
+  resumo(items);
   tabela();
+  historico();
   ofertas();encStatus();
   const ed=document.querySelector('.pin');if(ed){ed.focus();ed.select()}
 }
-function rowHtml(i,outra){
-  const p=preco(i.nome,loja),o=preco(i.nome,outra);
-  let meta=[];
-  let pr;
+function rowHtml(i){
+  const lj=i.loja||loja,ps=LOJAS.map(l=>({l,p:preco(i.nome,l.id)})),p=ps.find(x=>x.l.id===lj).p;
+  let meta=[],pr;
   if(editing===i.id){
     const pv=fotoVal!=null?fotoVal:p?p.valor:null;fotoVal=null;
     pr=`<span class="pe"><button class="cam" data-cam="${i.id}" aria-label="Ler preço pela foto da etiqueta">${CAM}</button><input class="pin" data-id="${i.id}" inputmode="decimal" aria-label="Preço de ${esc(i.nome)}" value="${pv!=null?pv.toFixed(2).replace('.',','):''}" placeholder="0,00"></span>`;
@@ -419,40 +490,44 @@ function rowHtml(i,outra){
   }else{
     pr=`<button class="pr none" data-ed="${i.id}"><strong>pôr preço</strong></button>`;
   }
-  let eco='';
-  if(p&&o&&o.valor<p.valor)eco=`<span class="eco">${brl((p.valor-o.valor)*i.qtd)} mais barato em ${lojaNome(outra)}</span>`;
+  const vs=ps.filter(x=>x.p).map(x=>x.p.valor),mn=vs.length===2&&vs[0]!==vs[1]?Math.min(...vs):null;
+  const lj2=ps.some(x=>x.p)?`<div class="lj">${ps.map(x=>`<button data-lj="${x.l.id}" data-id="${i.id}" aria-pressed="${i.loja===x.l.id}" class="${x.p&&x.p.valor===mn?'cheap':''}" aria-label="Comprar ${esc(i.nome)} em ${x.l.nome}">${x.l.nome}<span>${x.p?brl(x.p.valor*i.qtd):'sem preço'}</span></button>`).join('')}</div>`:'';
   return `<div class="row${i.feito?' done':''}" data-id="${i.id}">
     <button class="ck" data-ck="${i.id}" aria-pressed="${!!i.feito}" aria-label="Marcar ${esc(i.nome)}">${CK}</button>
     <div class="nm"><b>${esc(i.nome)}</b><small>${meta.join(' · ')}</small>
-      <span class="qty"><button data-q="-1" data-id="${i.id}" aria-label="Menos">−</button><span>${i.qtd}${i.un?' '+esc(i.un):''}</span><button data-q="1" data-id="${i.id}" aria-label="Mais">+</button></span>${eco?'<br>'+eco:''}</div>
+      <span class="qty"><button data-q="-1" data-id="${i.id}" aria-label="Menos">−</button><span>${i.qtd}${i.un?' '+esc(i.un):''}</span><button data-q="1" data-id="${i.id}" aria-label="Mais">+</button></span></div>
     ${pr}
-    <button class="x" data-del="${i.id}" aria-label="Tirar ${esc(i.nome)}">×</button>
+    <button class="x" data-del="${i.id}" aria-label="Tirar ${esc(i.nome)}">×</button>${lj2}
   </div>`;
 }
 function soma(items,l){let t=0,n=0;items.forEach(i=>{const p=preco(i.nome,l);if(p){t+=p.valor*i.qtd;n++}});return{t,n}}
-function resumo(items,outra){
-  const a=soma(items,loja);
-  $('tl1').textContent=(mercado?'No carrinho em ':'Estimativa em ')+lojaNome(loja);
+const valorEm=(i,l)=>{const p=preco(i.nome,l);return p?p.valor*i.qtd:null};
+function resumo(items){
+  let t=0,n=0;const por={};
+  items.forEach(i=>{const l=i.loja||loja,v=valorEm(i,l);if(v!=null){t+=v;n++;por[l]=(por[l]||0)+v}});
+  $('tl1').textContent=mercado?'No carrinho em '+lojaNome(loja):'Estimativa da feira';
   if(mercado){
-    const c=soma(items.filter(i=>i.feito),loja);
-    $('tot').textContent=brl(c.t);
-    $('tl2').textContent=`de ${brl(a.t)} estimados · ${items.filter(i=>i.feito).length} de ${items.length} itens pegos`;
-    $('progw').hidden=false;$('prog').style.width=(a.t?Math.min(100,c.t/a.t*100):0)+'%';
+    let c=0;items.filter(i=>i.feito).forEach(i=>{const v=valorEm(i,i.loja||loja);if(v!=null)c+=v});
+    $('tot').textContent=brl(c);
+    $('tl2').textContent=`de ${brl(t)} estimados · ${items.filter(i=>i.feito).length} de ${items.length} itens pegos`;
+    $('progw').hidden=false;$('prog').style.width=(t?Math.min(100,c/t*100):0)+'%';
   }else{
-    $('tot').textContent=brl(a.t);
-    const falta=items.length-a.n;
-    $('tl2').textContent=items.length?(falta?`${a.n} de ${items.length} itens com preço · ${falta} sem preço ainda`:`todos os ${items.length} itens com preço`):'Adicione itens para estimar';
+    $('tot').textContent=brl(t);
+    const us=Object.keys(por);
+    $('tl2').textContent=!items.length?'Adicione itens para estimar':(us.length>1?us.map(l=>lojaNome(l)+' '+brl(por[l])).join(' · '):(n<items.length?`${n} de ${items.length} itens com preço`:`todos os ${items.length} itens com preço`)+(us.length===1?' · '+lojaNome(us[0]):''));
     $('progw').hidden=true;
   }
-  // comparação justa: só itens com preço nas duas
-  const both=items.filter(i=>LOJAS.every(l=>preco(i.nome,l.id)));
-  const tots=LOJAS.map(l=>({l,t:soma(both,l.id).t}));
-  const mx=Math.max(...tots.map(x=>x.t),1),mn=Math.min(...tots.map(x=>x.t));
-  if(!both.length){$('cmp').innerHTML=`<p class="note" style="margin:0">Quando um item tiver preço nas duas lojas, a comparação aparece aqui.</p>`;return}
-  const win=tots.find(x=>x.t===mn);const dif=Math.abs(tots[0].t-tots[1].t);
-  $('cmp').innerHTML=tots.map(x=>`<div class="ln${x===win&&dif>0?' win':''}"><span>${x.l.nome}</span><div class="tr"><i style="width:${x.t/mx*100}%"></i></div><b>${brl(x.t)}</b></div>`).join('')+
-   (dif>0.005?`<p><b>${win.l.nome}</b> sai <b>${brl(dif)}</b> mais barato nos ${both.length} itens que têm preço nas duas.</p>`:`<p>Empate nos ${both.length} itens comparáveis.</p>`)+
-   (both.length<items.length?`<p class="note">${items.length-both.length} itens ficaram de fora por não ter preço nas duas lojas.</p>`:'');
+  const both=items.filter(i=>LOJAS.every(l=>valorEm(i,l.id)!=null));
+  if(!both.length){$('cmp').innerHTML=`<p class="note" style="margin:0">Quando os itens tiverem preço nas duas lojas, aparece aqui onde a feira sai mais barata.</p>`;return}
+  const tots=LOJAS.map(l=>({l,t:both.reduce((s,i)=>s+valorEm(i,l.id),0)}));
+  const mix=both.reduce((s,i)=>s+Math.min(...LOJAS.map(l=>valorEm(i,l.id))),0);
+  const mn=Math.min(...tots.map(x=>x.t)),mx=Math.max(...tots.map(x=>x.t),mix,1),dif=Math.abs(tots[0].t-tots[1].t),win=tots.find(x=>x.t===mn);
+  const ganhoMix=mn-mix;
+  $('cmp').innerHTML=tots.map(x=>`<div class="ln${x===win&&dif>0.005?' win':''}"><span>${x.l.nome}</span><div class="tr"><i style="width:${x.t/mx*100}%"></i></div><b>${brl(x.t)}</b></div>`).join('')+
+    (ganhoMix>0.005?`<div class="ln mix"><span>Misturando</span><div class="tr"><i style="width:${mix/mx*100}%"></i></div><b>${brl(mix)}</b></div>`:'')+
+    (dif>0.005?`<p>Sua feira sai mais em conta em <b>${win.l.nome}</b>: <b>${brl(dif)}</b> a menos.</p>`:`<p>Dá empate entre as duas lojas.</p>`)+
+    (ganhoMix>0.005?`<p class="note">Comprando cada item onde é mais barato, economiza mais ${brl(ganhoMix)}, mas precisa passar nas duas lojas.</p><button class="btn alt sm" id="escolher" style="margin-top:8px">Marcar o mais barato em cada item</button>`:'')+
+    (both.length<items.length?`<p class="note">Comparando ${both.length} de ${items.length} itens (os outros não têm preço nas duas lojas).</p>`:'');
 }
 function tabela(){
   const q=norm($('busca').value);const g={};
@@ -464,7 +539,7 @@ function tabela(){
     return `<tr><td><b>${esc(r.nome)}</b></td>${LOJAS.map(l=>{const p=r.ls[l.id];return p?`<td class="n${p.valor===mn?' best':''}"><strong>${brl(p.valor)}</strong><small>${FONTE[p.fonte]} · ${idade(p.data)}</small></td>`:'<td class="n"><small>—</small></td>'}).join('')}<td><button class="x" data-pdel="${r.k}" aria-label="Apagar preços de ${esc(r.nome)}">×</button></td></tr>`}).join('');
 }
 
-let oMax=30;
+let oMax=4;
 function ofertas(){
   const ps=encValidos(loja);const sel=$('oenc'),cur=sel.value;
   const encs=[...new Set(ps.map(p=>p.encarte))];
@@ -472,13 +547,13 @@ function ofertas(){
   if(!ENC){$('olist').innerHTML='<p class="note">As ofertas aparecem aqui quando o app estiver hospedado com a atualização automática.</p>';$('omais').hidden=true;return}
   const q=norm($('obusca').value);
   const rows=ps.filter(p=>(!sel.value||p.encarte===sel.value)&&(!q||norm(p.nome+' '+p.tamanho).includes(q)));
-  $('olist').innerHTML=rows.length?rows.slice(0,oMax).map((p,k)=>`<div class="of"><div><b>${esc(p.nome)}</b><small>${esc([p.tamanho,p.un==='kg'?'preço do kg':'',p.encarte+' · até '+new Date(p.validade).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})].filter(Boolean).join(' · '))}</small></div><strong>${brl(p.valor)}</strong><button class="add1" data-of="${esc((p.nome+' '+p.tamanho).trim())}" aria-label="Pôr ${esc(p.nome)} na lista">+</button></div>`).join(''):'<p class="note">Nenhuma oferta encontrada.</p>';
-  $('omais').hidden=rows.length<=oMax;
+  $('olist').innerHTML=rows.length?rows.slice(0,oMax).map((p,k)=>`<div class="of"><div><b>${esc(p.nome)}</b><small>${esc([p.tamanho,p.un==='kg'?'o kg':'','até '+new Date(p.validade).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})].filter(Boolean).join(' · '))}</small></div><strong>${brl(p.valor)}</strong><button class="add1" data-of="${esc((p.nome+' '+p.tamanho).trim())}" aria-label="Pôr ${esc(p.nome)} na lista">+</button></div>`).join(''):'<p class="note">Nenhuma oferta encontrada.</p>';
+  $('omais').hidden=rows.length<=oMax;$('omais').textContent=`Mostrar mais (${Math.max(0,rows.length-oMax)} restantes)`;
 }
-$('obusca').addEventListener('input',()=>{oMax=30;ofertas()});
-$('oenc').addEventListener('change',()=>{oMax=30;ofertas()});
-$('omais').addEventListener('click',()=>{oMax+=60;ofertas()});
-$('olist').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(b){addItem(b.dataset.of);toast('Posto na lista')}});
+$('obusca').addEventListener('input',()=>{oMax=4;ofertas()});
+$('oenc').addEventListener('change',()=>{oMax=4;ofertas()});
+$('omais').addEventListener('click',()=>{oMax+=8;ofertas()});
+$('olist').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(b)pedirQtd(b.dataset.of)});
 addEventListener('visibilitychange',()=>{if(!document.hidden&&(!ENC||Date.now()-(ENC.lido||0)>36e5))carregarEncartes()});
 
 /* ---------- ações ---------- */
@@ -489,19 +564,104 @@ function parseAdd(s){
   if(m=s.match(new RegExp('^(\\d+(?:[.,]\\d+)?)\\s*('+UN+')?\\s+(?:de\\s+)?(.+)$','i'))){qtd=num(m[1])||1;un=(m[2]||'').toLowerCase();s=m[3]}
   return{nome:s.charAt(0).toUpperCase()+s.slice(1),qtd,un};
 }
-function addItem(txt){
-  const {nome,qtd,un}=parseAdd(txt);if(!nome)return;
+function addItem(txt,q,u){
+  let {nome,qtd,un}=parseAdd(txt);if(q!=null){qtd=q;un=u||''}if(!nome)return;
   const ex=Object.values(S.items).find(i=>norm(i.nome)===norm(nome));
-  if(ex){ex.qtd+=qtd;toast(nome+' já estava na lista: quantidade somada')}
-  else{const id=uid();S.items[id]={id,nome,qtd,un,cat:catDe(nome),feito:false,criado:Date.now()}}
+  if(ex){ex.qtd=Math.round((ex.qtd+qtd)*100)/100;toast(nome+' já estava na lista: quantidade somada')}
+  else{const id=uid();S.items[id]={id,nome,qtd,un,cat:catDe(nome),feito:false,criado:Date.now()};toast(nome+' na lista')}
   save();render();
 }
-$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('addi').value;if(v.trim()){addItem(v);$('addi').value=''}$('addi').focus()});
-$('quick').innerHTML=QUICK.map(q=>`<button type="button" data-qk="${q}">+ ${q}</button>`).join('');
-$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-qk]');if(b)addItem(b.dataset.qk)});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('addi').value.trim();if(!v)return;
+  const r=parseAdd(v);$('addi').value='';fecharSug();
+  if(/^\d/.test(v))addItem(v);else pedirQtd(r.nome)});
+/* atalhos: só os que ainda não estão na lista, em linhas que quebram */
+let maisAt=false;
+function atalhos(){
+  const tem=new Set(Object.values(S.items).map(i=>norm(i.nome).split(' ')[0]));
+  const fora=QUICK.filter(q=>!tem.has(norm(q).split(' ')[0])),vis=maisAt?fora:fora.slice(0,8);
+  $('quick').innerHTML=vis.map(q=>`<button type="button" data-qk="${q}">+ ${q}</button>`).join('')+(fora.length>8?`<button type="button" data-maisat="1">${maisAt?'menos':'mais…'}</button>`:'');
+}
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.maisat){maisAt=!maisAt;atalhos();return}pedirQtd(b.dataset.qk)});
+
+/* sugestões enquanto digita */
+function catalogo(){
+  const m=new Map(),put=(nome,l,v)=>{nome=String(nome).replace(/\s+/g,' ').trim();if(!nome)return;const k=norm(nome);const e=m.get(k)||{nome,pr:{}};if(l&&v!=null&&(e.pr[l]==null||v<e.pr[l]))e.pr[l]=v;m.set(k,e)};
+  LOJAS.forEach(l=>encValidos(l.id).forEach(p=>put((p.nome+' '+p.tamanho).trim(),l.id,p.valor)));
+  Object.values(R.prices).forEach(p=>put(p.nome,p.loja,p.valor));
+  (R.hist||[]).forEach(h=>h.itens.forEach(i=>put(i.nome)));
+  QUICK.forEach(q=>put(q));
+  return [...m.values()];
+}
+let sugs=[],sugI=-1;
+function sugerir(){
+  const raw=$('addi').value,{nome}=parseAdd(raw),q=norm(nome),ws=q.split(' ').filter(Boolean);
+  if(q.length<2){fecharSug();return}
+  sugs=catalogo().map(e=>{const n=norm(e.nome),pw=n.split(/[^a-z0-9]+/);
+      if(!ws.every(w=>pw.some(x=>x.startsWith(w))))return null;
+      return{...e,sc:(n.startsWith(q)?0:pw.findIndex(x=>x.startsWith(ws[0]))+1)*10+pw.length}}).filter(Boolean).sort((a,b)=>a.sc-b.sc).slice(0,6);
+  sugI=-1;
+  const pr=e=>{const ls=LOJAS.filter(l=>e.pr[l.id]!=null);if(!ls.length)return'';const mn=Math.min(...ls.map(l=>e.pr[l.id]));return ls.map(l=>`${l.nome} ${e.pr[l.id]===mn&&ls.length>1?'<strong>'+brl(e.pr[l.id])+'</strong>':brl(e.pr[l.id])}`).join(' · ')};
+  $('sug').innerHTML=sugs.map((e,k)=>`<button type="button" role="option" data-sg="${k}"><b>${esc(e.nome)}</b><small>${pr(e)}</small></button>`).join('')+
+    (sugs.some(e=>norm(e.nome)===q)?'':`<button type="button" role="option" data-sg="-1"><b>Pôr “${esc(nome)}”</b><small>como escrito</small></button>`);
+  $('sug').hidden=false;$('addi').setAttribute('aria-expanded','true');
+}
+function fecharSug(){$('sug').hidden=true;$('addi').setAttribute('aria-expanded','false');sugI=-1}
+function escolherSug(k){const nome=k>=0?sugs[k].nome:parseAdd($('addi').value).nome;$('addi').value='';fecharSug();pedirQtd(nome)}
+$('addi').addEventListener('input',sugerir);
+$('addi').addEventListener('focus',sugerir);
+$('addi').addEventListener('keydown',e=>{
+  const bs=[...$('sug').querySelectorAll('button')];if($('sug').hidden||!bs.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sugI=(sugI+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,k)=>b.classList.toggle('on',k===sugI))}
+  else if(e.key==='Enter'&&sugI>=0){e.preventDefault();escolherSug(+bs[sugI].dataset.sg)}
+  else if(e.key==='Escape')fecharSug();
+});
+$('sug').addEventListener('pointerdown',e=>e.preventDefault());
+$('sug').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)escolherSug(+b.dataset.sg)});
+$('addi').addEventListener('blur',()=>setTimeout(fecharSug,150));
+
+/* escolher a quantidade */
+let qNome='',qUn='';
+const UNS=[['','unidade'],['kg','kg'],['pct','pacote'],['dz','dúzia']];
+function pedirQtd(nome){
+  qNome=nome;const enc=LOJAS.map(l=>encPreco(nome,l.id)).find(Boolean);qUn=enc&&enc.un==='kg'?'kg':'';
+  $('qnome').textContent=nome;$('qqtd').value='1';
+  const ps=LOJAS.map(l=>({l,p:preco(nome,l.id)})).filter(x=>x.p);
+  $('qprecos').innerHTML=ps.map(x=>`<span>${x.l.nome}: <b>${brl(x.p.valor)}</b>${x.p.un==='kg'?' o kg':''}</span>`).join('')||'<span>Ainda sem preço</span>';
+  $('quns').innerHTML=UNS.map(([v,t])=>`<button type="button" data-un="${v}" aria-pressed="${v===qUn}">${t}</button>`).join('');
+  $('qdlg').showModal?$('qdlg').showModal():$('qdlg').setAttribute('open','');
+}
+const fecharQ=()=>$('qdlg').close?$('qdlg').close():$('qdlg').removeAttribute('open');
+const passo=()=>qUn==='kg'?0.5:1;
+$('qmenos').addEventListener('click',()=>{$('qqtd').value=String(Math.max(passo(),(num($('qqtd').value)||1)-passo())).replace('.',',')});
+$('qmais').addEventListener('click',()=>{$('qqtd').value=String((num($('qqtd').value)||0)+passo()).replace('.',',')});
+$('quns').addEventListener('click',e=>{const b=e.target.closest('[data-un]');if(!b)return;qUn=b.dataset.un;$('quns').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('qcancel').addEventListener('click',fecharQ);
+$('qok').addEventListener('click',()=>{const q=num($('qqtd').value)||1;fecharQ();addItem(qNome,q,qUn)});
+$('qqtd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qok').click()}});
 $('lojas').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;loja=b.dataset.l;savePref();render()});
 $('mercado').addEventListener('click',()=>{mercado=!mercado;savePref();render();if(mercado)toast('Modo mercado: ao marcar um item, confirme o preço da gôndola')});
-$('nova').addEventListener('click',()=>{const before=JSON.stringify(S.items);Object.values(S.items).forEach(i=>i.feito=false);save();render();toast('Todos desmarcados para a próxima feira','Desfazer',()=>{S.items=JSON.parse(before);save();render()})});
+$('nova').addEventListener('click',()=>{
+  const items=Object.values(S.items);if(!items.length)return toast('A lista está vazia');
+  const pegos=items.filter(i=>i.feito),base=pegos.length?pegos:items;
+  const itens=base.map(i=>{const l=i.loja||loja,p=preco(i.nome,l);return{nome:i.nome,qtd:i.qtd,un:i.un||'',loja:l,valor:p?p.valor:null}});
+  const f={id:uid(),data:Date.now(),itens,total:itens.reduce((s,i)=>s+(i.valor||0)*i.qtd,0),pegos:pegos.length};
+  const before=JSON.stringify(S.items);S.hist=[f,...(S.hist||[])].slice(0,40);
+  items.forEach(i=>i.feito=false);mercado=false;save();savePref();render();
+  toast('Feira guardada em “Feiras anteriores”','Desfazer',()=>{S.items=JSON.parse(before);S.hist=S.hist.filter(h=>h.id!==f.id);save();render()});
+});
+function historico(){
+  const h=S.hist||[];$('histw').hidden=!h.length;if(!h.length)return;
+  $('hist').innerHTML=h.map(f=>{const d=new Date(f.data),ls=[...new Set(f.itens.map(i=>lojaNome(i.loja)))].join(' e ');
+    return `<details><summary>${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'})} · ${brl(f.total)}<span>${f.itens.length} itens · ${esc(ls)}</span></summary>
+    <ul>${f.itens.map(i=>`<li>${i.qtd}${i.un?' '+esc(i.un):''} ${esc(i.nome)}${i.valor!=null?' — '+brl(i.valor*i.qtd):''}</li>`).join('')}</ul>
+    <button class="btn alt sm" data-reusar="${f.id}">Pôr estes itens na lista</button> <button class="btn alt sm" data-hdel="${f.id}">Apagar</button></details>`}).join('');
+}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const f=(S.hist||[]).find(x=>x.id===(b.dataset.reusar||b.dataset.hdel));if(!f)return;
+  if(b.dataset.reusar){f.itens.forEach(i=>{if(!Object.values(S.items).some(x=>norm(x.nome)===norm(i.nome))){const id=uid();S.items[id]={id,nome:i.nome,qtd:i.qtd,un:i.un,cat:catDe(i.nome),feito:false,criado:Date.now(),loja:i.loja}}});save();render();toast('Itens da feira postos na lista');scrollTo({top:0,behavior:'smooth'})}
+  else{S.hist=S.hist.filter(x=>x!==f);save();render();toast('Feira apagada','Desfazer',()=>{S.hist=[f,...S.hist].sort((a,b)=>b.data-a.data);save();render()})}});
+$('ajuda').addEventListener('click',()=>$('hdlg').showModal?$('hdlg').showModal():$('hdlg').setAttribute('open',''));
+$('hx').addEventListener('click',()=>$('hdlg').close?$('hdlg').close():$('hdlg').removeAttribute('open'));
 
 function commitPrice(inp){
   const i=S.items[inp.dataset.id];const v=num(inp.value);editing=null;
@@ -512,6 +672,7 @@ $('lista').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='verdemo')return demo(true);
   if(t.dataset.ck){const i=S.items[t.dataset.ck];i.feito=!i.feito;if(i.feito&&mercado)editing=i.id;save();render();return}
+  if(t.dataset.lj){const i=S.items[t.dataset.id];i.loja=i.loja===t.dataset.lj?undefined:t.dataset.lj;save();render();return}
   if(t.dataset.cam){camFor=t.dataset.cam;$('camf').click();return}
   if(t.dataset.ed){editing=t.dataset.ed;render();return}
   if(t.dataset.q){const i=S.items[t.dataset.id];i.qtd=Math.max(1,Math.round((i.qtd+ +t.dataset.q)*100)/100);save();render();return}
@@ -558,14 +719,20 @@ $('panf').addEventListener('change',async e=>{
       const pr=m[1]+','+m[2],txt=l.replace(m[0],'').replace(/R\$|cada|un\.?|kg/gi,'').trim();
       if(/[a-zà-ú]{3}/i.test(txt))out.push(txt+' '+pr);else if(nome){out.push(nome+' '+pr);nome=''}});
     return out};
-  try{let out=ler(await ocr(f,'Lendo o panfleto','3'));
-    if(!out.length)out=ler(await ocr(f,'Lendo o panfleto de novo','11'));
+  let ultimoTexto='';
+  try{let d=await ocr(f,'Lendo o panfleto','3');ultimoTexto=d.text||'';let out=ler(d);
+    if(!out.length){d=await ocr(f,'Lendo o panfleto de novo','11');ultimoTexto+='\n'+(d.text||'');out=ler(d)}
     if(!out.length)return toast('Não achei produtos com preço nessa imagem. Tente um print mais de perto.');
-    setFonte('panfleto');const ta=$('imptxt');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+out.join('\n');prevImp();
-    toast(out.length+' linhas lidas. Confira os nomes antes de salvar.');ta.focus();
+    setFonte('panfleto');const val=validadeDoTexto(ultimoTexto);
+    if(val){$('impate').value=val.getFullYear()+'-'+String(val.getMonth()+1).padStart(2,'0')+'-'+String(val.getDate()).padStart(2,'0')}
+    const ta=$('imptxt');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+out.join('\n');prevImp();
+    toast(out.length+' produtos lidos'+($('impate').value?', com validade':'')+'. Confira e toque em Salvar.');ta.focus();
   }catch(err){toast('Não consegui ler a imagem agora ('+err.message+').')}
 });
 $('busca').addEventListener('input',tabela);
+$('cmp').addEventListener('click',e=>{if(e.target.id!=='escolher')return;const old={};
+  Object.values(S.items).forEach(i=>{const vs=LOJAS.map(l=>({l:l.id,v:valorEm(i,l.id)}));if(vs.every(x=>x.v!=null)&&vs[0].v!==vs[1].v){old[i.id]=i.loja;i.loja=vs[0].v<vs[1].v?vs[0].l:vs[1].l}});
+  save();render();toast('Cada item marcado na loja mais barata','Desfazer',()=>{for(const k in old)if(S.items[k])S.items[k].loja=old[k];save();render()})});
 $('ptab').addEventListener('click',e=>{const b=e.target.closest('[data-pdel]');if(!b)return;const old={};Object.values(S.prices).forEach(p=>{if(slug(p.nome)===b.dataset.pdel){old[p.id]=p;delete S.prices[p.id]}});save();render();toast('Preços apagados','Desfazer',()=>{Object.assign(S.prices,old);save();render()})});
 
 /* importar */
@@ -585,10 +752,37 @@ function prevImp(){
   $('impprev').innerHTML=r.length?`<div class="prev">${r.map(x=>`<div><span>${esc(x.nome)}</span><b>${brl(x.valor)}</b></div>`).join('')}</div>`:($('imptxt').value.trim()?'<p class="note">Não achei preços nesse texto. Confira se cada linha termina com o valor, tipo 12,90.</p>':'');
   return r;
 }
-$('imptxt').addEventListener('input',prevImp);
+$('imptxt').addEventListener('input',()=>{prevImp();
+  if(fonteImp==='nota'){const t=$('imptxt').value;const l=/dois\s*irm/i.test(t)?'doisirmaos':/paulista/i.test(t)?'paulista':null;if(l&&$('imploja').value!==l){$('imploja').value=l;toast('Loja da nota: '+lojaNome(l))}}});
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('sem internet'));document.head.append(s)})}
+async function lerQR(file){
+  const bmp=await createImageBitmap(file);
+  if('BarcodeDetector' in window){try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(bmp);if(r[0])return r[0].rawValue}catch(e){}}
+  if(!window.jsQR)await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js');
+  for(const lado of [1600,1000,2400]){const k=Math.min(1,lado/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),r=jsQR(d.data,c.width,c.height);if(r)return r.data}
+  return null;
+}
+$('qrbtn').addEventListener('click',()=>$('qrf').click());
+$('qrf').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;toast('Procurando o QR code…');
+  try{const u=await lerQR(f);
+    if(!u||!/^https?:\/\//i.test(u)){$('qrres').innerHTML='<p class="note">Não achei o QR code na foto. Tente chegar mais perto, com o código inteiro e bem iluminado.</p>';return}
+    const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Abrir a nota no site da Sefaz';
+    $('qrres').innerHTML='<div class="qrok"><b>QR code lido.</b><br></div>';$('qrres').firstChild.append(a,Object.assign(document.createElement('div'),{textContent:'Na página da nota, segure o dedo no texto, toque em “Selecionar tudo”, depois em “Copiar”, volte aqui e cole na caixa abaixo.'}));
+    toast('QR code lido');
+  }catch(err){toast('Não consegui ler o QR code agora ('+err.message+').')}
+});
+function validadeDoTexto(t){
+  const hoje=new Date();let best=null,m;const re=/(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{2,4}))?/g;
+  while(m=re.exec(t)){const d=+m[1],mo=+m[2];let y=m[3]?+m[3]:hoje.getFullYear();if(y<100)y+=2000;if(mo<1||mo>12||d<1||d>31)continue;
+    const dt=new Date(y,mo-1,d,23,59);if(!m[3]&&dt<hoje-60*DIA)dt.setFullYear(y+1);
+    if(dt>=hoje-DIA&&dt-hoje<90*DIA&&(!best||dt>best))best=dt}
+  return best;
+}
 const setFonte=f=>{fonteImp=f;$('tb-p').setAttribute('aria-pressed',f==='panfleto');$('tb-n').setAttribute('aria-pressed',f==='nota');
-  $('imphelp').innerHTML=f==='panfleto'?'Uma linha por produto, com o preço no fim. Ex.: <b>Arroz 5kg 24,90</b>':'Abra o QR code da nota (site da Sefaz), selecione tudo, copie e cole aqui. Também aceita uma linha por produto.';
-  $('impate').disabled=f==='nota';prevImp()};
+  $('imphelp').innerHTML=f==='panfleto'?'Tire foto ou print do panfleto: o app lê os produtos, os preços e a validade. Também dá pra escrever, uma linha por produto: <b>Arroz 5kg 24,90</b>':'Leia o QR code da nota: o app abre a nota no site da Sefaz. Lá, copie a página toda e cole aqui embaixo.';
+  $('panbtn').hidden=f!=='panfleto';$('qrbtn').hidden=f!=='nota';$('atew').hidden=f!=='panfleto';$('qrres').innerHTML='';prevImp()};
 $('tb-p').addEventListener('click',()=>setFonte('panfleto'));
 $('tb-n').addEventListener('click',()=>setFonte('nota'));
 $('impok').addEventListener('click',()=>{
@@ -602,13 +796,14 @@ $('impok').addEventListener('click',()=>{
 async function copiar(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
 $('share').addEventListener('click',async()=>{
   const items=Object.values(S.items);if(!items.length)return toast('A lista está vazia');
-  const g={};items.forEach(i=>(g[i.cat]=g[i.cat]||[]).push(i));
-  const t='*Feira — '+lojaNome(loja)+'*\n'+ORD.filter(c=>g[c]).map(c=>'\n_'+c+'_\n'+g[c].map(i=>{const p=preco(i.nome,loja);return(i.feito?'✅ ':'▫️ ')+i.qtd+(i.un?' '+i.un:'')+' '+i.nome+(p?' — '+brl(p.valor*i.qtd):'')}).join('\n')).join('\n')+'\n\nEstimativa: '+brl(soma(items,loja).t);
-  if(navigator.share){try{await navigator.share({title:'Lista da feira',text:t});return}catch(e){if(e.name==='AbortError')return}}
-  dialogo('Enviar lista','Copie e cole no WhatsApp.',t,false);
+  // separa por loja escolhida, como ela vai comprar
+  const por={};items.forEach(i=>(por[i.loja||loja]=por[i.loja||loja]||[]).push(i));let tot=0;
+  const t='🛒 *Lista da feira*\n'+Object.keys(por).map(l=>'\n*Em '+lojaNome(l)+'*\n'+por[l].map(i=>{const p=preco(i.nome,l);if(p)tot+=p.valor*i.qtd;return(i.feito?'✅ ':'▫️ ')+i.qtd+(i.un?' '+i.un:'')+' '+i.nome+(p?' — '+brl(p.valor*i.qtd):'')}).join('\n')).join('\n')+'\n\nEstimativa: '+brl(tot);
+  const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
+  copiar(t);
 });
 function dialogo(t,p,txt,imp){$('dlgt').textContent=t;$('dlgp').textContent=p;$('dlgtxt').value=txt;$('dlgimp').hidden=!imp;$('dlg').showModal?$('dlg').showModal():$('dlg').setAttribute('open','')}
-$('backup').addEventListener('click',()=>dialogo('Backup','Copie este texto e cole no outro aparelho, em “Restaurar deste texto”. Ou cole aqui um backup recebido.',JSON.stringify({v:1,items:R.items,prices:R.prices}),true));
+$('backup').addEventListener('click',()=>dialogo('Backup','Copie este texto e cole no outro aparelho, em “Restaurar deste texto”. Ou cole aqui um backup recebido.',JSON.stringify({v:1,items:R.items,prices:R.prices,hist:R.hist}),true));
 $('dlgx').addEventListener('click',()=>$('dlg').close?$('dlg').close():$('dlg').removeAttribute('open'));
 $('dlgcopy').addEventListener('click',async()=>{if(await copiar($('dlgtxt').value))toast('Copiado');else{$('dlgtxt').select();toast('Selecionei o texto: copie com o menu')}});
 $('dlgimp').addEventListener('click',()=>{try{const d=JSON.parse($('dlgtxt').value);if(!d.items||!d.prices)throw 0;const old=JSON.stringify(R);demo(false);Object.assign(R.items,d.items);
@@ -620,7 +815,7 @@ function demo(on){
   if(!on){S=R;render();return}
   const t=Date.now(),P=[['Arroz 5kg',24.9,26.49,'panfleto',2],['Feijão carioca 1kg',7.99,7.49,'nota',9],['Café 250g',14.99,15.9,'panfleto',2],['Açúcar 1kg',4.79,4.59,'nota',9],['Óleo de soja 900ml',6.79,6.99,'panfleto',2],['Tomate',6.99,5.98,'gondola',9],['Banana prata',4.49,null,'gondola',9],['Frango inteiro',11.9,10.99,'panfleto',2],['Leite integral 1l',4.89,4.99,'nota',9],['Flocão 500g',2.39,2.19,'nota',9],['Sabão em pó 1,6kg',19.9,21.5,'panfleto',2],['Papel higiênico 12 rolos',17.99,16.9,'panfleto',2]];
   const I=[['Arroz',1,'pct','Arroz 5kg'],['Feijão',2,'kg','Feijão carioca 1kg'],['Café',2,'','Café 250g'],['Açúcar',2,'kg','Açúcar 1kg'],['Óleo',1,'','Óleo de soja 900ml'],['Tomate',2,'kg','Tomate'],['Banana',1,'dz','Banana prata'],['Frango',2,'kg','Frango inteiro'],['Leite',6,'l','Leite integral 1l'],['Flocão',3,'','Flocão 500g'],['Sabão em pó',1,'','Sabão em pó 1,6kg'],['Papel higiênico',1,'pct','Papel higiênico 12 rolos'],['Creme dental',2,'','Creme dental']];
-  D={items:{},prices:{}};S=D;
+  D={items:{},prices:{},hist:[]};S=D;
   P.forEach(([n,a,b,f,d])=>{[['paulista',a],['doisirmaos',b]].forEach(([l,v])=>{if(v!=null)D.prices[priceId(n,l)]={id:priceId(n,l),nome:n,loja:l,valor:v,fonte:f,data:t-d*DIA,ate:f==='panfleto'?t+3*DIA:null,ant:null}})});
   D.prices[priceId('Café 250g','paulista')].ant=13.49;
   I.forEach(([n,q,u,pn],k)=>{const id='d'+k;D.items[id]={id,nome:pn||n,qtd:q,un:u,cat:catDe(n),feito:k<3,criado:t+k}});
