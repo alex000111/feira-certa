@@ -300,10 +300,17 @@ td.best strong{background:var(--hl);color:var(--hlink);border-radius:6px;padding
 .demo .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .demo button{border:0;background:#2a1200;color:#fff;border-radius:10px;min-height:36px;padding:0 13px;font-weight:800;font-size:13.5px}
 
-.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(150%);opacity:0;pointer-events:none;background:#1a102b;color:#f6f0ff;border:1px solid #ffc53155;border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 14px 36px #0008;transition:transform .25s ease,opacity .22s ease,bottom .25s ease;z-index:25;width:max-content;max-width:calc(100% - 28px);font-size:14px;font-weight:700;line-height:1.35}
-.toast.on{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
-body.has-mbar .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(12px);opacity:0;visibility:hidden;pointer-events:none;background:#1a102b;color:#f6f0ff;border:1px solid #ffc53166;border-radius:14px;padding:9px 10px 9px 15px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 16px 40px #000a;transition:transform .16s ease,opacity .16s ease,visibility .16s ease,bottom .2s ease;z-index:40;width:max-content;max-width:calc(100% - 28px);font-size:14px;font-weight:700;line-height:1.35}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;pointer-events:auto}
+body.has-mbar .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 body.has-mbar footer{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+@media(min-width:901px){
+  .mbar{display:none!important}
+  body.has-mbar .toast{bottom:18px}
+  body.has-mbar footer{padding-bottom:34px}
+}
+.toastx{border:0!important;background:none!important;color:#b8a6cc!important;width:30px;height:30px;min-height:30px!important;padding:0!important;font-size:19px;line-height:1;border-radius:8px;display:grid;place-items:center;flex:none}
+.toastx:hover{background:#ffffff18!important;color:#fff!important}
 .mbar{position:fixed;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom,0px));margin:0 auto;max-width:560px;z-index:18;background:linear-gradient(155deg,#2a104aee,#1b0d32f5);color:#fff;border:1px solid #ffc53166;border-radius:18px;padding:10px 14px;box-shadow:0 14px 36px #000a;backdrop-filter:blur(12px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
 .mbar b{font:800 21px/1.05 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
 .mbar small{display:block;font-size:12px;color:#d6c6eb;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -672,7 +679,7 @@ dialog h3{font-size:23px;margin-bottom:8px}
   <button type="button" id="mbar-top">Topo ↑</button>
   <div class="mbp"><i id="mbar-p"></i></div>
 </div>
-<div class="toast" id="toast" role="status"><span id="toastm"></span><button id="toastb"></button></div>
+<div class="toast" id="toast" role="status" hidden><span id="toastm"></span><button type="button" id="toastb"></button><button type="button" class="toastx" id="toastx" aria-label="Fechar aviso">×</button></div>
 
 <script>
 {
@@ -946,7 +953,27 @@ $('olist').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if
 addEventListener('visibilitychange',()=>{if(!document.hidden&&(!ENC||Date.now()-(ENC.lido||0)>36e5))carregarEncartes()});
 
 /* ---------- ações ---------- */
-let tt;function toast(m,b,fn){$('toastm').textContent=m;$('toastb').textContent=b||'';$('toastb').onclick=()=>{fn&&fn();$('toast').classList.remove('on')};$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4500)}
+let tt=null,ttHide=null;
+function fecharToast(){
+  clearTimeout(tt);clearTimeout(ttHide);
+  const el=$('toast');el.classList.remove('on');
+  $('toastb').onclick=null;
+  ttHide=setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},180);
+}
+function toast(m,b,fn){
+  clearTimeout(tt);clearTimeout(ttHide);
+  const el=$('toast'),btn=$('toastb');
+  $('toastm').textContent=m;btn.textContent=b||'';
+  let done=false;
+  btn.onclick=e=>{
+    e.stopPropagation();if(done)return;done=true;
+    const cb=fn;fecharToast();
+    try{cb&&cb()}catch(err){}
+  };
+  el.hidden=false;void el.offsetWidth;el.classList.add('on');
+  tt=setTimeout(fecharToast,b?6000:4000);
+}
+$('toastx').addEventListener('click',fecharToast);
 const UN='kg|g|un|und|l|lt|ml|pct|pacote|pacotes|cx|caixa|caixas|dz|duzia|fardo|bandeja|lata|latas';
 function parseAdd(s){
   s=s.trim();let qtd=1,un='',m;
@@ -1206,9 +1233,26 @@ $('panf').addEventListener('change',async e=>{
   }catch(err){toast('Não consegui ler a imagem agora ('+err.message+').')}
 });
 $('busca').addEventListener('input',tabela);
-$('cmp').addEventListener('click',e=>{if(e.target.id!=='escolher')return;const old={};
-  Object.values(S.items).forEach(i=>{const vs=lojasCmp().map(l=>({l:l.id,v:valorEm(i,l.id)})).filter(x=>x.v!=null).sort((a,b)=>a.v-b.v);if(vs.length>1&&vs[0].v<vs[1].v){old[i.id]=i.loja;i.loja=vs[0].l}});
-  save();render();toast('Cada item marcado na loja mais barata','Desfazer',()=>{for(const k in old)if(S.items[k])S.items[k].loja=old[k];save();render()})});
+$('cmp').addEventListener('click',e=>{
+  const btn=e.target.closest('#escolher');if(!btn)return;
+  const old={},now=Date.now();let mudou=0;
+  Object.values(S.items).forEach(i=>{
+    const vs=lojasCmp().map(l=>({l:l.id,v:valorEm(i,l.id)})).filter(x=>x.v!=null).sort((a,b)=>a.v-b.v);
+    if(vs.length>1&&vs[0].v<vs[1].v&&i.loja!==vs[0].l){old[i.id]=i.loja??null;i.loja=vs[0].l;i.mod=now;mudou++}
+  });
+  if(!mudou)return toast('Todos os itens já estão marcados na loja mais barata');
+  save();render();
+  toast(`${mudou} ${mudou===1?'item marcado':'itens marcados'} na loja mais barata`,'Desfazer',()=>{
+    const t=Date.now();
+    for(const k in old){
+      if(!S.items[k])continue;
+      if(old[k]==null)delete S.items[k].loja;else S.items[k].loja=old[k];
+      S.items[k].mod=t;
+    }
+    save();render();
+    toast('Seleção de lojas desfeita');
+  });
+});
 $('ptab').addEventListener('click',e=>{const b=e.target.closest('[data-pdel]');if(!b)return;const old={};Object.values(S.prices).forEach(p=>{if(slug(p.nome)===b.dataset.pdel){old[p.id]=p;delete S.prices[p.id];marcarDel(p.id)}});save();render();toast('Preços apagados','Desfazer',()=>{Object.assign(S.prices,old);if(S===R&&R.del)Object.keys(old).forEach(k=>delete R.del[k]);save();render()})});
 
 /* importar */
