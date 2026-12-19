@@ -420,7 +420,7 @@ const QUICK=['Arroz','Feijão','Café','Açúcar','Óleo','Leite','Ovos','Frango
 /* ---------- dados ---------- */
 const KEY='feiracerta.v1';
 // Leitor de nota fiscal (pasta leitor-nota). Vazio = ela copia e cola a página da nota.
-const NOTA_API='';
+const NOTA_API='https://feira-certa-nota.ondeufrpe.workers.dev';
 let R={items:{},prices:{},hist:[]},D=null,S=R;
 let fotoVal=null,loja='paulista',mercado=false,editing=null,lastDel=null,fonteImp='panfleto';
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.items){R=S={items:d.items||{},prices:d.prices||{},hist:d.hist||[]};loja=d.loja||loja;mercado=!!d.mercado}}catch(e){}
@@ -830,7 +830,7 @@ function validadeDoTexto(t){
   return best;
 }
 const setFonte=f=>{fonteImp=f;$('tb-p').setAttribute('aria-pressed',f==='panfleto');$('tb-n').setAttribute('aria-pressed',f==='nota');
-  $('imphelp').innerHTML=f==='panfleto'?'Tire foto ou print do panfleto: o app lê os produtos, os preços e a validade. Também dá pra escrever, uma linha por produto: <b>Arroz 5kg 24,90</b>':'Leia o QR code da nota: o app abre a nota no site da Sefaz. Lá, copie a página toda e cole aqui embaixo.';
+  $('imphelp').innerHTML=f==='panfleto'?'Tire foto ou print do panfleto: o app lê os produtos, os preços e a validade. Também dá pra escrever, uma linha por produto: <b>Arroz 5kg 24,90</b>':'Leia o QR code da nota: o app busca os itens e os preços na Sefaz sozinho. Depois é só conferir e salvar.';
   $('panbtn').hidden=f!=='panfleto';$('qrbtn').hidden=f!=='nota';$('atew').hidden=f!=='panfleto';$('qrres').innerHTML='';prevImp()};
 $('tb-p').addEventListener('click',()=>setFonte('panfleto'));
 $('tb-n').addEventListener('click',()=>setFonte('nota'));
