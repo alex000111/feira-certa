@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+  <title>Feira Certa</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9d4edd"/>
+      <stop offset="1" stop-color="#7b2cbf"/>
+    </linearGradient>
+    <clipPath id="bag"><path d="M28 47h64l-5.5 46.5a9 9 0 0 1-9 8H42.5a9 9 0 0 1-9-8Z"/></clipPath>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#g)"/>
+  <ellipse cx="60" cy="104" rx="30" ry="4.5" fill="#3c096c" opacity=".45"/>
+  <path d="M54 46c-2-12 4-21 15-24-1 11-6 19-15 24Z" fill="#3fb364"/>
+  <path d="M54 46c3-9 8-15 15-24" stroke="#258a46" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M60 46c3-8 10-12 18-11-3 7-10 11-18 11Z" fill="#2f9e57"/>
+  <path d="M44 48v-7a16 16 0 0 1 32 0v7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M28 47h64l-5.5 46.5a9 9 0 0 1-9 8H42.5a9 9 0 0 1-9-8Z" fill="#fff"/>
+  <g clip-path="url(#bag)">
+    <path d="M74 40h30v70H70Z" fill="#ece0f8"/>
+    <rect x="20" y="47" width="80" height="5" fill="#e2d2f4"/>
+  </g>
+  <g transform="rotate(-16 82 82)">
+    <path d="M70 70h28a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H70l-11-14Z" fill="#ffc531"/>
+    <path d="M70 92h28a6 6 0 0 0 6-6v6a6 6 0 0 1-6 6H70l-4.7-6Z" fill="#e9a915"/>
+    <circle cx="67" cy="84" r="3.2" fill="#7b2cbf"/>
+    <path d="M76 84.5l5.5 5.5 11-11.5" fill="none" stroke="#3c096c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

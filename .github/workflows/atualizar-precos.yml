@@ -1,0 +1,31 @@
+name: Atualizar preços dos encartes
+
+on:
+  schedule:
+    # horário UTC; em Recife é 3h a menos: 00h30, 06h, 12h e 18h
+    - cron: "30 3 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 15 * * *"
+    - cron: "0 21 * * *"
+  workflow_dispatch: {}   # botão "Run workflow" para atualizar na hora
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar leitor de PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Baixar encartes e gerar precos.json
+        run: python3 atualizar_precos.py
+      - name: Salvar se mudou
+        run: |
+          if git diff --quiet precos.json; then echo "Sem mudança"; exit 0; fi
+          git config user.name "feira-certa-robo"
+          git config user.email "actions@users.noreply.github.com"
+          git add precos.json
+          git commit -m "Preços dos encartes atualizados"
+          git push

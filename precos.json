@@ -1,0 +1,3133 @@
+{
+ "atualizado": "2026-12-19T01:26-03:00",
+ "lojas": {
+  "paulista": {
+   "nome": "Paulista Centro",
+   "encartes": [
+    {
+     "descricao": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00",
+     "itens": 16
+    },
+    {
+     "descricao": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00",
+     "itens": 143
+    },
+    {
+     "descricao": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00",
+     "itens": 12
+    }
+   ],
+   "produtos": [
+    {
+     "nome": "12 cm Prato Fundo Cristalcopo ou Bompack",
+     "tamanho": "",
+     "un": "un",
+     "valor": 1.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "21 cm x 23 cm Guardanapo Malu",
+     "tamanho": "Com 50 Folhas",
+     "un": "un",
+     "valor": 1.38,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "40cmX68cm Leve 3 Pague 2 Conjunto Pano Cru Tinilo",
+     "tamanho": "",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Abacaxi Pérola",
+     "tamanho": "",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Alho",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 17.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Alho Dona Ceci",
+     "tamanho": "Triturado 450g",
+     "un": "un",
+     "valor": 8.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Ameixa Cumbuca Natuá",
+     "tamanho": "500 g",
+     "un": "un",
+     "valor": 9.58,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Ameixa Seca sem Caroço Dona Ceci",
+     "tamanho": "150 g",
+     "un": "un",
+     "valor": 8.48,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Arroz Branco ou Parboilizado Camil",
+     "tamanho": "Tipo 1 1 Kg",
+     "un": "un",
+     "valor": 4.58,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Assadeira de Alumínio Oval Bompack",
+     "tamanho": "4 L",
+     "un": "un",
+     "valor": 5.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Azeite Extra Virgem Nille Espanhol",
+     "tamanho": "500 mL",
+     "un": "un",
+     "valor": 29.9,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Azeite Extravirgem Gallo",
+     "tamanho": "Vidro 500ml",
+     "un": "un",
+     "valor": 27.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Azeitona Verde Nille",
+     "tamanho": "Vidro 500 g",
+     "un": "un",
+     "valor": 19.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Azul ou Vermelha Caixa Térmica Mor",
+     "tamanho": "34 L",
+     "un": "un",
+     "valor": 89.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Açúcar Olho D'Água",
+     "tamanho": "Granulado 1 kg",
+     "un": "un",
+     "valor": 3.08,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Bananinha do Contra Filé",
+     "tamanho": "Congelada Kg",
+     "un": "un",
+     "valor": 49.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Bandeja Cereja Natuá",
+     "tamanho": "250g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Batata Inglesa",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 7.58,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Bebida Láctea Toddynho",
+     "tamanho": "Tradicional Levinho 200 mL",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Biscoito Champanhe Capricche",
+     "tamanho": "150 g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Biscoito Cream Cracker Marilan",
+     "tamanho": "Especial 350 g",
+     "un": "un",
+     "valor": 2.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Bombom Sortido Garoto",
+     "tamanho": "220g",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Branco / Transparente Com Copo Plástico Cristalcopo",
+     "tamanho": "100 Unidades 180 mL",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Búzios Inox 24 Peças Faqueiro Tramontina",
+     "tamanho": "",
+     "un": "un",
+     "valor": 69.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Café São Braz Almofada",
+     "tamanho": "Família Extraforte 250 g",
+     "un": "un",
+     "valor": 11.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Cenoura",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 6.95,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Cerveja Itaipava",
+     "tamanho": "Superlatão 550 mL",
+     "un": "un",
+     "valor": 3.68,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Cerveja Spaten",
+     "tamanho": "473 mL",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Cerveja Stella Artois Pure Gold",
+     "tamanho": "Slek 350mL",
+     "un": "un",
+     "valor": 5.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Chocolate ao Leite Biscoito Choco Biscuit Nestlé",
+     "tamanho": "78 g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Coco Ralado Sococo",
+     "tamanho": "100 g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Coloríﬁco Rei de Ouro",
+     "tamanho": "500 g",
+     "un": "un",
+     "valor": 4.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com Abas 32 Unidades Absorvente Always Noturno",
+     "tamanho": "Seca Suave",
+     "un": "un",
+     "valor": 16.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com Caroço Azeitona Verde Saborosas",
+     "tamanho": "Sachê 500 g",
+     "un": "un",
+     "valor": 12.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com Pele e Osso Pernil Suíno",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 15.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com Sal Manteiga Itacolomy",
+     "tamanho": "200g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com osso Peito, Acém, Chambaril Dianteiro, Ou Paleta Bovina",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 24.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com tampa Tigela Nadir Americano",
+     "tamanho": "350 mL",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Comum Melancia",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 1.78,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Congelada Batata Importada Mazza",
+     "tamanho": "2kg",
+     "un": "un",
+     "valor": 14.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelada Diversos Lasanha Seara",
+     "tamanho": "Sabores 600g",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelado Filé de Merluza Alasca",
+     "tamanho": "",
+     "un": "un",
+     "valor": 29.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelado Filé de Tilápia Netuno",
+     "tamanho": "800 g",
+     "un": "un",
+     "valor": 37.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelado Kg Camarão Cinza",
+     "tamanho": "",
+     "un": "un",
+     "valor": 34.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelado Tradicional Pão de Queijo Mazza Foods",
+     "tamanho": "Coquetel 1 kg",
+     "un": "un",
+     "valor": 22.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Coquetel e Tradicional Pão de Queijo Gosto Mineiro",
+     "tamanho": "400 g",
+     "un": "un",
+     "valor": 9.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Creme de Leite Piracanjuba",
+     "tamanho": "200g",
+     "un": "un",
+     "valor": 24.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Defumado Bacon Suíno Especial Seara",
+     "tamanho": "",
+     "un": "un",
+     "valor": 29.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Desﬁada Kg Polaca Seca Salgada",
+     "tamanho": "",
+     "un": "un",
+     "valor": 36.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversas Desinfetante Pinho Sol",
+     "tamanho": "Fragrâncias 1,75L",
+     "un": "un",
+     "valor": 19.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversas Fragrâncias Com 8 Unidades de Sabonete Antibacteriano Protex",
+     "tamanho": "85g",
+     "un": "un",
+     "valor": 16.88,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversas Limpador Multiuso Toplin",
+     "tamanho": "Fragrâncias 500 mL",
+     "un": "un",
+     "valor": 3.68,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Diversos Batata Ondulada Gratícia",
+     "tamanho": "Sabores 40G",
+     "un": "un",
+     "valor": 2.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Bebida Alcoólica Mista Smirnoff Ice",
+     "tamanho": "Sabores 269ml",
+     "un": "un",
+     "valor": 3.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Café em Cápsula Nille Intensidade",
+     "tamanho": "Sabores 52g",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Diversos Energético Baly",
+     "tamanho": "Sabores 2L",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Mistura para Bolo São Braz",
+     "tamanho": "Sabores 400g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Refresco em Pó Frisco",
+     "tamanho": "Sabores 18g",
+     "un": "un",
+     "valor": 0.68,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Refrigerante Santa Joana",
+     "tamanho": "Sabores Pet 2L",
+     "un": "un",
+     "valor": 3.68,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Sabores Batata Rufﬂes",
+     "tamanho": "68 g",
+     "un": "un",
+     "valor": 6.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Sabores Bebida Láctea Betânia",
+     "tamanho": "540 g",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Sabores Pizza Seara",
+     "tamanho": "Congelada 440 460g",
+     "un": "un",
+     "valor": 13.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Salgadinho Doritos",
+     "tamanho": "Tipos 75 g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Tempero Sazón",
+     "tamanho": "Sabores 60g",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Tipos Salgadinho Torresmo Pellet Gratícia",
+     "tamanho": "70 g",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Espumante Casa Perini",
+     "tamanho": "Diversos Tipos 750 mL",
+     "un": "un",
+     "valor": 48.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Espumante Quinta do Morgado",
+     "tamanho": "Moscatel Rosé 660 mL",
+     "un": "un",
+     "valor": 24.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Feijão de Corda Turquesa Gourmet",
+     "tamanho": "Tipo 1 1 kg",
+     "un": "un",
+     "valor": 7.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Felpuda 70x130cm Toalha de Banho Teka",
+     "tamanho": "",
+     "un": "un",
+     "valor": 22.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Fita Diversos Tamanhos Fralda Zeep Baby",
+     "tamanho": "",
+     "un": "un",
+     "valor": 25.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Flocão de Milho Coringa",
+     "tamanho": "500g",
+     "un": "un",
+     "valor": 2.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Folha Dupla Papel Higiênico Zeep",
+     "tamanho": "24 rolos",
+     "un": "un",
+     "valor": 24.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Folhas Guardanapo Tinilo Premium",
+     "tamanho": "20X22 Com 50",
+     "un": "un",
+     "valor": 1.18,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Frango ou A Granel Kg Linguiça Aurora",
+     "tamanho": "Churrasco",
+     "un": "un",
+     "valor": 13.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Frutas Cristalizadas Panettone Casa Suíça",
+     "tamanho": "Chocolate 400 g",
+     "un": "un",
+     "valor": 23.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Frutas Gotas de Panettone Marilan",
+     "tamanho": "Cristalizadas Chocolate 400g",
+     "un": "un",
+     "valor": 16.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Frutas Panetone Pancristal",
+     "tamanho": "Chocolate",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Frutas ou Gotas de Chocolate Panettone Nille",
+     "tamanho": "400g",
+     "un": "un",
+     "valor": 14.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Galinha Caipira Macarrão Instantâneo Nissin Lamén",
+     "tamanho": "85G",
+     "un": "un",
+     "valor": 1.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Gin Tanqueray London Dry",
+     "tamanho": "750 ml",
+     "un": "un",
+     "valor": 89.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Gold Original Kit Limpador Multiuso Veja",
+     "tamanho": "4 x 500 mL",
+     "un": "un",
+     "valor": 13.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Gotas de Chocolate ou Frutas Cristalizadas Panetone Bello Forno",
+     "tamanho": "Caixa 300g",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Hambúrguer Misto Jundiaí",
+     "tamanho": "56 g",
+     "un": "un",
+     "valor": 0.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Kit Pantene Shampoo + Condicionador",
+     "tamanho": "Diversos Tipos 300 mL 150 mL",
+     "un": "un",
+     "valor": 22.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Kiwi Importado",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 18.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lasanheira Marinex Com Tampa",
+     "tamanho": "5L",
+     "un": "un",
+     "valor": 52.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lata Sleek Bebida H2OH Limoneto",
+     "tamanho": "350 mL",
+     "un": "un",
+     "valor": 2.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lava-Louças Limpol",
+     "tamanho": "Clean Neutro 5L",
+     "un": "un",
+     "valor": 18.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Leite de Coco Ducoco",
+     "tamanho": "500 mL",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lentilha Kicaldo",
+     "tamanho": "500 g",
+     "un": "un",
+     "valor": 10.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Leve 12 Pague 11 Papel Higiênico Max Pure",
+     "tamanho": "Folha Dupla 30 m",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Linguiça Calabresa Seara",
+     "tamanho": "Pacote 2,5kg",
+     "un": "un",
+     "valor": 59.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Linguiça Fina Mista Defumada Perdigão",
+     "tamanho": "Pacote 215g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lombo Suíno Aurora",
+     "tamanho": "Congelado Kg",
+     "un": "un",
+     "valor": 19.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Long Neck Cerveja Budweiser",
+     "tamanho": "330 ML",
+     "un": "un",
+     "valor": 5.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Long Neck Cerveja Heineken",
+     "tamanho": "330mL",
+     "un": "un",
+     "valor": 6.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Macarrão Vitarella Speciale",
+     "tamanho": "Ninho 400 g",
+     "un": "un",
+     "valor": 3.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Maionese Nille",
+     "tamanho": "Sachê 200 g",
+     "un": "un",
+     "valor": 2.48,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Margarina Vegetal Cremosa Qualy",
+     "tamanho": "Com Sal Sem Sal 500g",
+     "un": "un",
+     "valor": 8.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Maria ou Maizena Biscoito Pilar",
+     "tamanho": "Tradicional 350g ou 307g",
+     "un": "un",
+     "valor": 119.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Massa de Pastel Mazza Foods fest",
+     "tamanho": "200g",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Massa para Lasanha Vitarella",
+     "tamanho": "500g",
+     "un": "un",
+     "valor": 6.38,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Melão Amarelo",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 3.78,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Milho Verde ou Dueto Predilecta",
+     "tamanho": "Lata 170 g",
+     "un": "un",
+     "valor": 2.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Mix de Amendoim Dona Ceci",
+     "tamanho": "Aperitivo 400g",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Morango Congelado Mazza Foods",
+     "tamanho": "1Kg",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Morango Congelado Santa Catarina ou Frisabor",
+     "tamanho": "Pacote 1,02Kg",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Morango com Maracujá Iogurte Betânia Potão",
+     "tamanho": "450g",
+     "un": "un",
+     "valor": 9.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Nacional Maçã",
+     "tamanho": "",
+     "un": "un",
+     "valor": 9.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Natural Bacalhau Resfriado Saithe",
+     "tamanho": "Pedaço",
+     "un": "un",
+     "valor": 68.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pacote Jumbo Diversos Tamanhos Fralda Pampers Supersequinha",
+     "tamanho": "",
+     "un": "un",
+     "valor": 64.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pacote TOP Diversos Tamanhos Fralda Pampers Pants",
+     "tamanho": "",
+     "un": "un",
+     "valor": 85.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Papel Toalha Caprice",
+     "tamanho": "2 x 50 Folhas",
+     "un": "un",
+     "valor": 3.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pedaço Contra Filé Bovino",
+     "tamanho": "",
+     "un": "un",
+     "valor": 49.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pistache, Trufado, Brigadeiro e Doce de Leite Panettone Nille Recheado",
+     "tamanho": "450g",
+     "un": "un",
+     "valor": 39.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Polpa Kipolpa",
+     "tamanho": "Caju Goiaba Manga 10x100g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Preço do kg no Pedaço Charque Ponta de Agulha Jerked Beef",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 34.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Preço no kg na Peça ou no Pedaço Carne de Sol de Coxão Mole",
+     "tamanho": "",
+     "un": "un",
+     "valor": 49.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Preço no kg na peça ou no Pedaço Queijo Mussarela Davaca",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 29.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pão de Forma Bauducco",
+     "tamanho": "Tradicional 390g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pêssego Graúdo",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 10.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Queijo Parmesão Cilindro Président",
+     "tamanho": "180g",
+     "un": "un",
+     "valor": 22.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Queijo Parmesão Mazza Foods",
+     "tamanho": "40g Tradicional",
+     "un": "un",
+     "valor": 3.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Queijo Ralado Parmesão Vigor",
+     "tamanho": "50 g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Queijo do Reino Regina",
+     "tamanho": "Fracionado Lata kg",
+     "un": "un",
+     "valor": 79.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Refrigerante Coca Cola",
+     "tamanho": "Original Pet 3L",
+     "un": "un",
+     "valor": 11.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Refrigerante Coca-Cola e Kuat",
+     "tamanho": "Pet 2L",
+     "un": "un",
+     "valor": 17.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Refrigerante Guaraná Antarctica",
+     "tamanho": "Pet 2 L",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Refrigerante Guaraná Antarctica",
+     "tamanho": "Lata 350 mL",
+     "un": "un",
+     "valor": 2.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Reserve Brut Demi Sec Espumante Chandon",
+     "tamanho": "750 mL",
+     "un": "un",
+     "valor": 79.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Resfriada Preço do kg na Peça Maminha Bovina",
+     "tamanho": "",
+     "un": "un",
+     "valor": 54.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Resfriada Preço do kg na Peça ou no Pedaço Picanha Bovina",
+     "tamanho": "",
+     "un": "un",
+     "valor": 69.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Resfriada ou Congelada Costela Suína",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 24.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Resfriado Preço do kg no Pedaço Lagarto Bovino",
+     "tamanho": "",
+     "un": "un",
+     "valor": 43.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sabor Requeijão Cobertura Culinária Natural da Vaca",
+     "tamanho": "Bisnaga 1,8 kg",
+     "un": "un",
+     "valor": 8.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sem Açúcar Refrigerante Coca-Cola",
+     "tamanho": "Pet 2,5L",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sem Semente Uva Verde Da Roça, Seleta ou Delly Fruit",
+     "tamanho": "500 g",
+     "un": "un",
+     "valor": 7.58,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Semidesnatado Leite Condensado Piracanjuba",
+     "tamanho": "395g",
+     "un": "un",
+     "valor": 5.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sidra Celebrate",
+     "tamanho": "660 mL",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sidra Cereser Maça",
+     "tamanho": "660ml",
+     "un": "un",
+     "valor": 14.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sorvete Mazza",
+     "tamanho": "Chocolate Pote 1,5 L",
+     "un": "un",
+     "valor": 17.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Suave Absorvente Intimus Tripla Proteção",
+     "tamanho": "Com Abas 32 Unidades Seca",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Suco de Uva Integral OQ",
+     "tamanho": "1,5L",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Superlatão Cerveja Petra Puro Malte",
+     "tamanho": "550 mL",
+     "un": "un",
+     "valor": 4.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Taça de Champagne Strawplast Cristal",
+     "tamanho": "120ml",
+     "un": "un",
+     "valor": 8.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Taça de Água Nadir Paulista",
+     "tamanho": "250 mL",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tipo 1 Grão de Bico Kicaldo",
+     "tamanho": "500g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tipos incluindo o Zero Álcool Espumante Rio Sol",
+     "tamanho": "750ml Vários",
+     "un": "un",
+     "valor": 29.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Batata Palha Nille",
+     "tamanho": "400g",
+     "un": "un",
+     "valor": 15.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Tradicional Farofa de Mandioca Yoki",
+     "tamanho": "400g Temperada",
+     "un": "un",
+     "valor": 9.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Ketchup Bonare",
+     "tamanho": "Picante Zero Frasco 390 g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Maionese Hellmann's",
+     "tamanho": "Sachê 200g",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Maionese Liza",
+     "tamanho": "Sachê 196 g",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Molho de Tomate Tambaú",
+     "tamanho": "Sachê 300g",
+     "un": "un",
+     "valor": 1.68,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional ou Pão de Alho Baguete Mazza",
+     "tamanho": "Picante 300g",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional ou Requeijão Cremoso Nestlé",
+     "tamanho": "Copo Light 200g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Uva Passa Preta Dona Ceci",
+     "tamanho": "150g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Uva Passa ou Frutas Cristalizadas Dona Ceci",
+     "tamanho": "150g",
+     "un": "un",
+     "valor": 6.48,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Uva Sweet Grenn Luvvi ou Delícious Black",
+     "tamanho": "400g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Uva com Maçã Suco OQ Mais",
+     "tamanho": "Pet 1,35 L",
+     "un": "un",
+     "valor": 9.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Vinagre de Álcool Naturella",
+     "tamanho": "500 mL",
+     "un": "un",
+     "valor": 1.18,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Vodka Absolut",
+     "tamanho": "1L",
+     "un": "un",
+     "valor": 89.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Vários Tipos Vinho Quinta do Morgado",
+     "tamanho": "750ml",
+     "un": "un",
+     "valor": 13.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Whisky Ballantine's Finest",
+     "tamanho": "1L",
+     "un": "un",
+     "valor": 69.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Whisky Chivas",
+     "tamanho": "12 anos 1L",
+     "un": "un",
+     "valor": 99.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Whisky Jack Daniel's",
+     "tamanho": "N-7 Honey Apple Fire 1L",
+     "un": "un",
+     "valor": 97.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Whisky Johnnie Walker Red Label",
+     "tamanho": "1 L",
+     "un": "un",
+     "valor": 79.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Água Mineral Sterbom",
+     "tamanho": "Sem Gás Pet 510 mL",
+     "un": "un",
+     "valor": 0.85,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Água Sanitária Brilux",
+     "tamanho": "Leve 1L Pague 900 ml",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Álcool 46 Etílico Toplin",
+     "tamanho": "1 L",
+     "un": "un",
+     "valor": 5.68,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Óleo Especial Soya",
+     "tamanho": "Canola Girassol Milho 900 mL",
+     "un": "un",
+     "valor": 13.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    }
+   ]
+  },
+  "doisirmaos": {
+   "nome": "Dois Irmãos",
+   "encartes": [
+    {
+     "descricao": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00",
+     "itens": 16
+    },
+    {
+     "descricao": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00",
+     "itens": 143
+    },
+    {
+     "descricao": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00",
+     "itens": 12
+    }
+   ],
+   "produtos": [
+    {
+     "nome": "12 cm Prato Fundo Cristalcopo ou Bompack",
+     "tamanho": "",
+     "un": "un",
+     "valor": 1.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "21 cm x 23 cm Guardanapo Malu",
+     "tamanho": "Com 50 Folhas",
+     "un": "un",
+     "valor": 1.38,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "40cmX68cm Leve 3 Pague 2 Conjunto Pano Cru Tinilo",
+     "tamanho": "",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Abacaxi Pérola",
+     "tamanho": "",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Alho",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 17.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Alho Dona Ceci",
+     "tamanho": "Triturado 450g",
+     "un": "un",
+     "valor": 8.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Ameixa Cumbuca Natuá",
+     "tamanho": "500 g",
+     "un": "un",
+     "valor": 9.58,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Ameixa Seca sem Caroço Dona Ceci",
+     "tamanho": "150 g",
+     "un": "un",
+     "valor": 8.48,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Arroz Branco ou Parboilizado Camil",
+     "tamanho": "Tipo 1 1 Kg",
+     "un": "un",
+     "valor": 4.58,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Assadeira de Alumínio Oval Bompack",
+     "tamanho": "4 L",
+     "un": "un",
+     "valor": 5.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Azeite Extra Virgem Nille Espanhol",
+     "tamanho": "500 mL",
+     "un": "un",
+     "valor": 29.9,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Azeite Extravirgem Gallo",
+     "tamanho": "Vidro 500ml",
+     "un": "un",
+     "valor": 27.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Azeitona Verde Nille",
+     "tamanho": "Vidro 500 g",
+     "un": "un",
+     "valor": 19.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Azul ou Vermelha Caixa Térmica Mor",
+     "tamanho": "34 L",
+     "un": "un",
+     "valor": 89.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Açúcar Olho D'Água",
+     "tamanho": "Granulado 1 kg",
+     "un": "un",
+     "valor": 3.08,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Bananinha do Contra Filé",
+     "tamanho": "Congelada Kg",
+     "un": "un",
+     "valor": 49.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Bandeja Cereja Natuá",
+     "tamanho": "250g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Batata Inglesa",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 7.58,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Bebida Láctea Toddynho",
+     "tamanho": "Tradicional Levinho 200 mL",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Biscoito Champanhe Capricche",
+     "tamanho": "150 g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Biscoito Cream Cracker Marilan",
+     "tamanho": "Especial 350 g",
+     "un": "un",
+     "valor": 2.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Bombom Sortido Garoto",
+     "tamanho": "220g",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Branco / Transparente Com Copo Plástico Cristalcopo",
+     "tamanho": "100 Unidades 180 mL",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Búzios Inox 24 Peças Faqueiro Tramontina",
+     "tamanho": "",
+     "un": "un",
+     "valor": 69.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Café São Braz Almofada",
+     "tamanho": "Família Extraforte 250 g",
+     "un": "un",
+     "valor": 11.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Cenoura",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 6.95,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Cerveja Itaipava",
+     "tamanho": "Superlatão 550 mL",
+     "un": "un",
+     "valor": 3.68,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Cerveja Spaten",
+     "tamanho": "473 mL",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Cerveja Stella Artois Pure Gold",
+     "tamanho": "Slek 350mL",
+     "un": "un",
+     "valor": 5.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Chocolate ao Leite Biscoito Choco Biscuit Nestlé",
+     "tamanho": "78 g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Coco Ralado Sococo",
+     "tamanho": "100 g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Coloríﬁco Rei de Ouro",
+     "tamanho": "500 g",
+     "un": "un",
+     "valor": 4.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com Abas 32 Unidades Absorvente Always Noturno",
+     "tamanho": "Seca Suave",
+     "un": "un",
+     "valor": 16.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com Caroço Azeitona Verde Saborosas",
+     "tamanho": "Sachê 500 g",
+     "un": "un",
+     "valor": 12.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com Pele e Osso Pernil Suíno",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 15.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com Sal Manteiga Itacolomy",
+     "tamanho": "200g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com osso Peito, Acém, Chambaril Dianteiro, Ou Paleta Bovina",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 24.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Com tampa Tigela Nadir Americano",
+     "tamanho": "350 mL",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Comum Melancia",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 1.78,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Congelada Batata Importada Mazza",
+     "tamanho": "2kg",
+     "un": "un",
+     "valor": 14.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelada Diversos Lasanha Seara",
+     "tamanho": "Sabores 600g",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelado Filé de Merluza Alasca",
+     "tamanho": "",
+     "un": "un",
+     "valor": 29.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelado Filé de Tilápia Netuno",
+     "tamanho": "800 g",
+     "un": "un",
+     "valor": 37.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelado Kg Camarão Cinza",
+     "tamanho": "",
+     "un": "un",
+     "valor": 34.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Congelado Tradicional Pão de Queijo Mazza Foods",
+     "tamanho": "Coquetel 1 kg",
+     "un": "un",
+     "valor": 22.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Coquetel e Tradicional Pão de Queijo Gosto Mineiro",
+     "tamanho": "400 g",
+     "un": "un",
+     "valor": 9.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Creme de Leite Piracanjuba",
+     "tamanho": "200g",
+     "un": "un",
+     "valor": 24.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Defumado Bacon Suíno Especial Seara",
+     "tamanho": "",
+     "un": "un",
+     "valor": 29.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Desﬁada Kg Polaca Seca Salgada",
+     "tamanho": "",
+     "un": "un",
+     "valor": 36.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversas Desinfetante Pinho Sol",
+     "tamanho": "Fragrâncias 1,75L",
+     "un": "un",
+     "valor": 19.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversas Fragrâncias Com 8 Unidades de Sabonete Antibacteriano Protex",
+     "tamanho": "85g",
+     "un": "un",
+     "valor": 16.88,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversas Limpador Multiuso Toplin",
+     "tamanho": "Fragrâncias 500 mL",
+     "un": "un",
+     "valor": 3.68,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Diversos Batata Ondulada Gratícia",
+     "tamanho": "Sabores 40G",
+     "un": "un",
+     "valor": 2.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Bebida Alcoólica Mista Smirnoff Ice",
+     "tamanho": "Sabores 269ml",
+     "un": "un",
+     "valor": 3.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Café em Cápsula Nille Intensidade",
+     "tamanho": "Sabores 52g",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Diversos Energético Baly",
+     "tamanho": "Sabores 2L",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Mistura para Bolo São Braz",
+     "tamanho": "Sabores 400g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Refresco em Pó Frisco",
+     "tamanho": "Sabores 18g",
+     "un": "un",
+     "valor": 0.68,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Refrigerante Santa Joana",
+     "tamanho": "Sabores Pet 2L",
+     "un": "un",
+     "valor": 3.68,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Sabores Batata Rufﬂes",
+     "tamanho": "68 g",
+     "un": "un",
+     "valor": 6.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Sabores Bebida Láctea Betânia",
+     "tamanho": "540 g",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Sabores Pizza Seara",
+     "tamanho": "Congelada 440 460g",
+     "un": "un",
+     "valor": 13.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Salgadinho Doritos",
+     "tamanho": "Tipos 75 g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Tempero Sazón",
+     "tamanho": "Sabores 60g",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Diversos Tipos Salgadinho Torresmo Pellet Gratícia",
+     "tamanho": "70 g",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Espumante Casa Perini",
+     "tamanho": "Diversos Tipos 750 mL",
+     "un": "un",
+     "valor": 48.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Espumante Quinta do Morgado",
+     "tamanho": "Moscatel Rosé 660 mL",
+     "un": "un",
+     "valor": 24.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Feijão de Corda Turquesa Gourmet",
+     "tamanho": "Tipo 1 1 kg",
+     "un": "un",
+     "valor": 7.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Felpuda 70x130cm Toalha de Banho Teka",
+     "tamanho": "",
+     "un": "un",
+     "valor": 22.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Fita Diversos Tamanhos Fralda Zeep Baby",
+     "tamanho": "",
+     "un": "un",
+     "valor": 25.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Flocão de Milho Coringa",
+     "tamanho": "500g",
+     "un": "un",
+     "valor": 2.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Folha Dupla Papel Higiênico Zeep",
+     "tamanho": "24 rolos",
+     "un": "un",
+     "valor": 24.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Folhas Guardanapo Tinilo Premium",
+     "tamanho": "20X22 Com 50",
+     "un": "un",
+     "valor": 1.18,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Frango ou A Granel Kg Linguiça Aurora",
+     "tamanho": "Churrasco",
+     "un": "un",
+     "valor": 13.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Frutas Cristalizadas Panettone Casa Suíça",
+     "tamanho": "Chocolate 400 g",
+     "un": "un",
+     "valor": 23.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Frutas Gotas de Panettone Marilan",
+     "tamanho": "Cristalizadas Chocolate 400g",
+     "un": "un",
+     "valor": 16.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Frutas Panetone Pancristal",
+     "tamanho": "Chocolate",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Frutas ou Gotas de Chocolate Panettone Nille",
+     "tamanho": "400g",
+     "un": "un",
+     "valor": 14.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Galinha Caipira Macarrão Instantâneo Nissin Lamén",
+     "tamanho": "85G",
+     "un": "un",
+     "valor": 1.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Gin Tanqueray London Dry",
+     "tamanho": "750 ml",
+     "un": "un",
+     "valor": 89.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Gold Original Kit Limpador Multiuso Veja",
+     "tamanho": "4 x 500 mL",
+     "un": "un",
+     "valor": 13.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Gotas de Chocolate ou Frutas Cristalizadas Panetone Bello Forno",
+     "tamanho": "Caixa 300g",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Hambúrguer Misto Jundiaí",
+     "tamanho": "56 g",
+     "un": "un",
+     "valor": 0.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Kit Pantene Shampoo + Condicionador",
+     "tamanho": "Diversos Tipos 300 mL 150 mL",
+     "un": "un",
+     "valor": 22.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Kiwi Importado",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 18.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lasanheira Marinex Com Tampa",
+     "tamanho": "5L",
+     "un": "un",
+     "valor": 52.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lata Sleek Bebida H2OH Limoneto",
+     "tamanho": "350 mL",
+     "un": "un",
+     "valor": 2.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lava-Louças Limpol",
+     "tamanho": "Clean Neutro 5L",
+     "un": "un",
+     "valor": 18.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Leite de Coco Ducoco",
+     "tamanho": "500 mL",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lentilha Kicaldo",
+     "tamanho": "500 g",
+     "un": "un",
+     "valor": 10.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Leve 12 Pague 11 Papel Higiênico Max Pure",
+     "tamanho": "Folha Dupla 30 m",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Linguiça Calabresa Seara",
+     "tamanho": "Pacote 2,5kg",
+     "un": "un",
+     "valor": 59.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Linguiça Fina Mista Defumada Perdigão",
+     "tamanho": "Pacote 215g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Lombo Suíno Aurora",
+     "tamanho": "Congelado Kg",
+     "un": "un",
+     "valor": 19.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Long Neck Cerveja Budweiser",
+     "tamanho": "330 ML",
+     "un": "un",
+     "valor": 5.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Long Neck Cerveja Heineken",
+     "tamanho": "330mL",
+     "un": "un",
+     "valor": 6.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Macarrão Vitarella Speciale",
+     "tamanho": "Ninho 400 g",
+     "un": "un",
+     "valor": 3.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Maionese Nille",
+     "tamanho": "Sachê 200 g",
+     "un": "un",
+     "valor": 2.48,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Margarina Vegetal Cremosa Qualy",
+     "tamanho": "Com Sal Sem Sal 500g",
+     "un": "un",
+     "valor": 8.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Maria ou Maizena Biscoito Pilar",
+     "tamanho": "Tradicional 350g ou 307g",
+     "un": "un",
+     "valor": 119.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Massa de Pastel Mazza Foods fest",
+     "tamanho": "200g",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Massa para Lasanha Vitarella",
+     "tamanho": "500g",
+     "un": "un",
+     "valor": 6.38,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Melão Amarelo",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 3.78,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Milho Verde ou Dueto Predilecta",
+     "tamanho": "Lata 170 g",
+     "un": "un",
+     "valor": 2.78,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Mix de Amendoim Dona Ceci",
+     "tamanho": "Aperitivo 400g",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Morango Congelado Mazza Foods",
+     "tamanho": "1Kg",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Morango Congelado Santa Catarina ou Frisabor",
+     "tamanho": "Pacote 1,02Kg",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Morango com Maracujá Iogurte Betânia Potão",
+     "tamanho": "450g",
+     "un": "un",
+     "valor": 9.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Nacional Maçã",
+     "tamanho": "",
+     "un": "un",
+     "valor": 9.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Natural Bacalhau Resfriado Saithe",
+     "tamanho": "Pedaço",
+     "un": "un",
+     "valor": 68.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pacote Jumbo Diversos Tamanhos Fralda Pampers Supersequinha",
+     "tamanho": "",
+     "un": "un",
+     "valor": 64.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pacote TOP Diversos Tamanhos Fralda Pampers Pants",
+     "tamanho": "",
+     "un": "un",
+     "valor": 85.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Papel Toalha Caprice",
+     "tamanho": "2 x 50 Folhas",
+     "un": "un",
+     "valor": 3.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pedaço Contra Filé Bovino",
+     "tamanho": "",
+     "un": "un",
+     "valor": 49.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pistache, Trufado, Brigadeiro e Doce de Leite Panettone Nille Recheado",
+     "tamanho": "450g",
+     "un": "un",
+     "valor": 39.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Polpa Kipolpa",
+     "tamanho": "Caju Goiaba Manga 10x100g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Preço do kg no Pedaço Charque Ponta de Agulha Jerked Beef",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 34.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Preço no kg na Peça ou no Pedaço Carne de Sol de Coxão Mole",
+     "tamanho": "",
+     "un": "un",
+     "valor": 49.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Preço no kg na peça ou no Pedaço Queijo Mussarela Davaca",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 29.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pão de Forma Bauducco",
+     "tamanho": "Tradicional 390g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Pêssego Graúdo",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 10.98,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Queijo Parmesão Cilindro Président",
+     "tamanho": "180g",
+     "un": "un",
+     "valor": 22.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Queijo Parmesão Mazza Foods",
+     "tamanho": "40g Tradicional",
+     "un": "un",
+     "valor": 3.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Queijo Ralado Parmesão Vigor",
+     "tamanho": "50 g",
+     "un": "un",
+     "valor": 5.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Queijo do Reino Regina",
+     "tamanho": "Fracionado Lata kg",
+     "un": "un",
+     "valor": 79.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Refrigerante Coca Cola",
+     "tamanho": "Original Pet 3L",
+     "un": "un",
+     "valor": 11.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Refrigerante Coca-Cola e Kuat",
+     "tamanho": "Pet 2L",
+     "un": "un",
+     "valor": 17.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Refrigerante Guaraná Antarctica",
+     "tamanho": "Pet 2 L",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Refrigerante Guaraná Antarctica",
+     "tamanho": "Lata 350 mL",
+     "un": "un",
+     "valor": 2.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Reserve Brut Demi Sec Espumante Chandon",
+     "tamanho": "750 mL",
+     "un": "un",
+     "valor": 79.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Resfriada Preço do kg na Peça Maminha Bovina",
+     "tamanho": "",
+     "un": "un",
+     "valor": 54.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Resfriada Preço do kg na Peça ou no Pedaço Picanha Bovina",
+     "tamanho": "",
+     "un": "un",
+     "valor": 69.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Resfriada ou Congelada Costela Suína",
+     "tamanho": "",
+     "un": "kg",
+     "valor": 24.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Resfriado Preço do kg no Pedaço Lagarto Bovino",
+     "tamanho": "",
+     "un": "un",
+     "valor": 43.8,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sabor Requeijão Cobertura Culinária Natural da Vaca",
+     "tamanho": "Bisnaga 1,8 kg",
+     "un": "un",
+     "valor": 8.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sem Açúcar Refrigerante Coca-Cola",
+     "tamanho": "Pet 2,5L",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sem Semente Uva Verde Da Roça, Seleta ou Delly Fruit",
+     "tamanho": "500 g",
+     "un": "un",
+     "valor": 7.58,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Semidesnatado Leite Condensado Piracanjuba",
+     "tamanho": "395g",
+     "un": "un",
+     "valor": 5.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sidra Celebrate",
+     "tamanho": "660 mL",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sidra Cereser Maça",
+     "tamanho": "660ml",
+     "un": "un",
+     "valor": 14.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Sorvete Mazza",
+     "tamanho": "Chocolate Pote 1,5 L",
+     "un": "un",
+     "valor": 17.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Suave Absorvente Intimus Tripla Proteção",
+     "tamanho": "Com Abas 32 Unidades Seca",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Suco de Uva Integral OQ",
+     "tamanho": "1,5L",
+     "un": "un",
+     "valor": 12.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Superlatão Cerveja Petra Puro Malte",
+     "tamanho": "550 mL",
+     "un": "un",
+     "valor": 4.28,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Taça de Champagne Strawplast Cristal",
+     "tamanho": "120ml",
+     "un": "un",
+     "valor": 8.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Taça de Água Nadir Paulista",
+     "tamanho": "250 mL",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tipo 1 Grão de Bico Kicaldo",
+     "tamanho": "500g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tipos incluindo o Zero Álcool Espumante Rio Sol",
+     "tamanho": "750ml Vários",
+     "un": "un",
+     "valor": 29.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Batata Palha Nille",
+     "tamanho": "400g",
+     "un": "un",
+     "valor": 15.98,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Tradicional Farofa de Mandioca Yoki",
+     "tamanho": "400g Temperada",
+     "un": "un",
+     "valor": 9.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Ketchup Bonare",
+     "tamanho": "Picante Zero Frasco 390 g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Maionese Hellmann's",
+     "tamanho": "Sachê 200g",
+     "un": "un",
+     "valor": 4.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Maionese Liza",
+     "tamanho": "Sachê 196 g",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional Molho de Tomate Tambaú",
+     "tamanho": "Sachê 300g",
+     "un": "un",
+     "valor": 1.68,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional ou Pão de Alho Baguete Mazza",
+     "tamanho": "Picante 300g",
+     "un": "un",
+     "valor": 10.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Tradicional ou Requeijão Cremoso Nestlé",
+     "tamanho": "Copo Light 200g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Uva Passa Preta Dona Ceci",
+     "tamanho": "150g",
+     "un": "un",
+     "valor": 7.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Uva Passa ou Frutas Cristalizadas Dona Ceci",
+     "tamanho": "150g",
+     "un": "un",
+     "valor": 6.48,
+     "encarte": "DIA DE FEIRA 19.12 - RMR PE",
+     "inicio": "2026-12-19T00:00:00-03:00",
+     "validade": "2026-12-20T23:00:00-03:00"
+    },
+    {
+     "nome": "Uva Sweet Grenn Luvvi ou Delícious Black",
+     "tamanho": "400g",
+     "un": "un",
+     "valor": 6.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Uva com Maçã Suco OQ Mais",
+     "tamanho": "Pet 1,35 L",
+     "un": "un",
+     "valor": 9.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Vinagre de Álcool Naturella",
+     "tamanho": "500 mL",
+     "un": "un",
+     "valor": 1.18,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Vodka Absolut",
+     "tamanho": "1L",
+     "un": "un",
+     "valor": 89.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Vários Tipos Vinho Quinta do Morgado",
+     "tamanho": "750ml",
+     "un": "un",
+     "valor": 13.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Whisky Ballantine's Finest",
+     "tamanho": "1L",
+     "un": "un",
+     "valor": 69.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Whisky Chivas",
+     "tamanho": "12 anos 1L",
+     "un": "un",
+     "valor": 99.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Whisky Jack Daniel's",
+     "tamanho": "N-7 Honey Apple Fire 1L",
+     "un": "un",
+     "valor": 97.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Whisky Johnnie Walker Red Label",
+     "tamanho": "1 L",
+     "un": "un",
+     "valor": 79.9,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Água Mineral Sterbom",
+     "tamanho": "Sem Gás Pet 510 mL",
+     "un": "un",
+     "valor": 0.85,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Água Sanitária Brilux",
+     "tamanho": "Leve 1L Pague 900 ml",
+     "un": "un",
+     "valor": 1.98,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    },
+    {
+     "nome": "Álcool 46 Etílico Toplin",
+     "tamanho": "1 L",
+     "un": "un",
+     "valor": 5.68,
+     "encarte": "MARCA PRÓPRIA 16 a 24.12 - PERNAMBUCO",
+     "inicio": "2026-12-16T00:00:00-03:00",
+     "validade": "2026-12-24T23:00:00-03:00"
+    },
+    {
+     "nome": "Óleo Especial Soya",
+     "tamanho": "Canola Girassol Milho 900 mL",
+     "un": "un",
+     "valor": 13.48,
+     "encarte": "Revista de Natal",
+     "inicio": "2026-12-18T00:04:00-03:00",
+     "validade": "2026-12-24T22:02:00-03:00"
+    }
+   ]
+  }
+ }
+}
