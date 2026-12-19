@@ -57,7 +57,7 @@ header{background:var(--band);color:#fff;padding-top:max(12px,env(safe-area-inse
 .seg button,.seg select{border:0;background:none;color:#fff;font-weight:800;font-size:14px;border-radius:12px;padding:6px 10px;min-height:44px;text-align:center;line-height:1.15;width:100%}
 .seg button:hover,.seg select:hover{background:#ffffff14}
 .seg button[aria-pressed=true],.seg select.on{background:#fff;color:#4f1688;box-shadow:0 4px 12px #0004}
-.seg select{appearance:auto;cursor:pointer;font-size:13.5px;padding-inline:8px}
+.seg select{appearance:auto;cursor:pointer;font-size:13.5px;padding:0 8px;height:100%;min-height:44px;line-height:44px}
 .seg select option{color:#1d1029;background:#fff}
 .seg small{display:block;font-weight:700;font-size:11px;line-height:1.15;opacity:.76;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg button[aria-pressed=true] small{opacity:.85;color:#6a1fb0}
@@ -275,7 +275,8 @@ label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin-botto
 textarea,.f{width:100%;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15.5px;transition:border-color .16s ease}
 textarea:focus,.f:focus{border-color:var(--red);outline:0}
 textarea{min-height:110px;resize:vertical}
-.f{min-height:44px;padding-block:0}
+.f{height:44px;min-height:44px;padding-block:0;line-height:normal}
+select.f{padding:0 12px;line-height:41px;cursor:pointer}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
 .prev{margin:10px 0;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px}
