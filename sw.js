@@ -1,6 +1,6 @@
 // Feira Certa: guarda os arquivos do app para abrir sem internet.
-const CACHE = 'feiracerta-v8';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'feiracerta-v9';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/mascote-logo.webp', 'icons/mascote-128.webp', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));

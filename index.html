@@ -10,8 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Feira Certa">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" as="image" href="icons/mascote-logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +35,10 @@ button{cursor:pointer}
 header{background:var(--band);color:#fff;padding-top:max(14px,env(safe-area-inset-top,0px))}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px 18px}
 .brand{display:flex;align-items:center;gap:12px;flex:1 1 260px}
-.brand svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 4px 8px #0003)}
+.logo-btn{padding:0;border:2px solid #ffc53188;background:#130e21;border-radius:50%;width:60px;height:60px;flex:none;overflow:hidden;display:grid;place-items:center;box-shadow:0 4px 14px #0006,0 0 0 0 #ffc53144;transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+.logo-btn:hover{transform:scale(1.06);border-color:var(--yel);box-shadow:0 6px 18px #0007,0 0 14px #7dd3fc55}
+.logo-btn:active{transform:scale(.95)}
+.logo-btn img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.5px}
 .brand p{margin:2px 0 0;font-size:15px;opacity:.92}
 .seg{display:flex;flex-wrap:wrap;background:#0000002a;border-radius:24px;padding:4px;gap:4px}
@@ -107,7 +111,7 @@ section.card{background:var(--card);border:1px solid var(--line);border-radius:2
 .qty span{min-width:42px;text-align:center;font-weight:800;font-size:14px}
 
 .empty{text-align:center;padding:26px 10px 10px;color:var(--mut)}
-.empty svg{width:120px;height:120px;display:block;margin:0 auto 10px}
+.empty .empty-logo{width:144px;height:144px;border-radius:50%;display:block;margin:0 auto 14px;border:2px solid #ffc53188;box-shadow:0 12px 30px -10px #0008,0 0 22px #7b2cbf44;background:#130e21;object-fit:cover}
 .empty h3{color:var(--ink);font-size:24px;margin-bottom:6px}
 
 [hidden]{display:none!important}
@@ -211,38 +215,113 @@ dialog{border:0;border-radius:20px;padding:20px;background:var(--card);color:var
 dialog::backdrop{background:#0008}
 dialog h3{font-size:24px;margin-bottom:8px}
 @media(max-width:600px){table{font-size:14px}.row{grid-template-columns:44px minmax(0,1fr) auto 34px}.x{width:34px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* tela de abertura animada (splash) */
+.splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 44%,#271546 0%,#130e21 56%,#090612 100%);color:#f7f1ff;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;opacity:1;transition:opacity .48s ease,transform .48s ease;overflow:hidden}
+.splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.splash-stage{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:340px;width:100%}
+.splash-emblem{position:relative;width:min(288px,74vw);aspect-ratio:1;display:grid;place-items:center}
+.splash-aura{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,#38bdf844 0%,#7b2cbf40 38%,#ffc53118 62%,transparent 74%);filter:blur(18px);opacity:0;animation:spAura 2.3s ease-out forwards}
+.splash-media{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;opacity:0;transform:scale(.76);animation:spPop .88s cubic-bezier(.22,1.28,.36,1) .08s forwards,spFloat 2.8s ease-in-out .95s infinite;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 94%);mask-image:radial-gradient(circle,#000 58%,transparent 94%)}
+.splash-media img{width:100%;height:100%;object-fit:cover;display:block}
+.splash-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 24%,#fff6d600 38%,#ffe8a377 50%,#fff6d600 62%,transparent 76%);transform:translateX(-125%);animation:spSheen 1.15s ease-in-out .55s forwards;pointer-events:none}
+.splash-fx{position:absolute;inset:-16%;width:132%;height:132%;pointer-events:none;overflow:visible}
+.sp-ribbon{fill:none;stroke:url(#spRib);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:460;stroke-dashoffset:460;filter:drop-shadow(0 0 6px #dc262699);animation:spRibbon 1.05s cubic-bezier(.4,0,.2,1) .14s forwards}
+.sp-bfly{opacity:0;filter:drop-shadow(0 0 7px #38bdf8cc)}
+.sp-bfly.b1{animation:spBfly1 2.2s ease-out .32s forwards}
+.sp-bfly.b2{animation:spBfly2 2.1s ease-out .62s forwards}
+.sp-bfly .wl{transform-origin:12px 12px;animation:spFlap .22s ease-in-out infinite alternate}
+.sp-bfly .wr{transform-origin:12px 12px;animation:spFlap .22s ease-in-out infinite alternate}
+.sp-petal{opacity:0;transform-box:fill-box;transform-origin:center}
+.sp-petal.p1{animation:spPetal1 2.3s ease-in-out .22s forwards}
+.sp-petal.p2{animation:spPetal2 2.2s ease-in-out .45s forwards}
+.sp-petal.p3{animation:spPetal3 2.1s ease-in-out .6s forwards}
+.sp-petal.p4{animation:spPetal4 2.2s ease-in-out .35s forwards}
+.sp-star{opacity:0;transform-box:fill-box;transform-origin:center;animation:spStar 1.15s ease-in-out var(--d,.4s) infinite}
+.splash-tag{margin-top:8px;opacity:0;transform:translateY(10px);animation:spUp .6s ease-out .58s forwards}
+.splash-tag .hg{display:inline-flex;align-items:center;gap:10px;color:#ffc531;font:800 13px/1 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.splash-tag .hg::before,.splash-tag .hg::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,#ffc531aa,transparent)}
+.splash-tag .hg svg{width:13px;height:18px;filter:drop-shadow(0 0 6px #ef4444aa)}
+.splash-tag p{margin:0;font:700 16px/1.35 Nunito,sans-serif;color:#e9def8}
+.splash-skip{position:absolute;bottom:max(20px,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font:700 13px Nunito,sans-serif;color:#b8a6cc;letter-spacing:.04em;opacity:0;animation:spUp .5s ease-out .95s forwards}
+
+@keyframes spAura{0%{opacity:0;transform:scale(.6)}45%{opacity:1;transform:scale(1.06)}100%{opacity:.85;transform:scale(1)}}
+@keyframes spPop{0%{opacity:0;transform:scale(.76)}65%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+@keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes spSheen{0%{transform:translateX(-125%)}100%{transform:translateX(135%)}}
+@keyframes spRibbon{0%{stroke-dashoffset:460;opacity:0}15%{opacity:.95}75%{stroke-dashoffset:0;opacity:.85}100%{stroke-dashoffset:-28;opacity:0}}
+@keyframes spBfly1{0%{opacity:0;transform:translate(46px,118px) scale(.55) rotate(-18deg)}20%{opacity:1}78%{opacity:1;transform:translate(16px,26px) scale(1.02) rotate(10deg)}100%{opacity:0;transform:translate(6px,4px) scale(.9) rotate(16deg)}}
+@keyframes spBfly2{0%{opacity:0;transform:translate(194px,138px) scale(.45) rotate(14deg)}22%{opacity:.95}80%{opacity:.9;transform:translate(226px,48px) scale(.85) rotate(-12deg)}100%{opacity:0;transform:translate(238px,28px) scale(.75) rotate(-18deg)}}
+@keyframes spFlap{0%{transform:scaleX(1)}100%{transform:scaleX(.34)}}
+@keyframes spPetal1{0%{opacity:0;transform:translate(24px,18px) rotate(-25deg)}20%{opacity:.95}85%{opacity:.75}100%{opacity:0;transform:translate(-14px,152px) rotate(110deg)}}
+@keyframes spPetal2{0%{opacity:0;transform:translate(238px,26px) rotate(30deg)}22%{opacity:.95}85%{opacity:.75}100%{opacity:0;transform:translate(264px,164px) rotate(-95deg)}}
+@keyframes spPetal3{0%{opacity:0;transform:translate(188px,8px) rotate(12deg)}25%{opacity:.85}85%{opacity:.65}100%{opacity:0;transform:translate(132px,96px) rotate(125deg)}}
+@keyframes spPetal4{0%{opacity:0;transform:translate(76px,16px) rotate(-15deg)}22%{opacity:.9}85%{opacity:.65}100%{opacity:0;transform:translate(18px,120px) rotate(88deg)}}
+@keyframes spStar{0%,100%{opacity:.15;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(22deg)}}
+@keyframes spUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.splash *{animation:none!important}.splash-media,.splash-tag,.splash-skip{opacity:1;transform:none}.splash-fx{display:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d4edd"/><stop offset="1" stop-color="#6a1fb0"/></linearGradient>
-<clipPath id="lbag"><path d="M28 47h64l-5.5 46.5a9 9 0 0 1-9 8H42.5a9 9 0 0 1-9-8Z"/></clipPath>
-<symbol id="logo" viewBox="0 0 120 120">
-<rect width="120" height="120" rx="28" fill="url(#lg)"/>
-<ellipse cx="60" cy="104" rx="30" ry="4.5" fill="#3c096c" opacity=".45"/>
-<path d="M54 46c-2-12 4-21 15-24-1 11-6 19-15 24Z" fill="#3fb364"/>
-<path d="M54 46c3-9 8-15 15-24" stroke="#258a46" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path d="M60 46c3-8 10-12 18-11-3 7-10 11-18 11Z" fill="#2f9e57"/>
-<path d="M44 48v-7a16 16 0 0 1 32 0v7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-<path d="M28 47h64l-5.5 46.5a9 9 0 0 1-9 8H42.5a9 9 0 0 1-9-8Z" fill="#fff"/>
-<g clip-path="url(#lbag)"><path d="M74 40h30v70H70Z" fill="#ece0f8"/><rect x="20" y="47" width="80" height="5" fill="#e2d2f4"/></g>
-<g transform="rotate(-16 82 82)">
-<path d="M70 70h28a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H70l-11-14Z" fill="#ffc531"/>
-<path d="M70 92h28a6 6 0 0 0 6-6v6a6 6 0 0 1-6 6H70l-4.7-6Z" fill="#e9a915"/>
-<circle cx="67" cy="84" r="3.2" fill="#7b2cbf"/>
-<path d="M76 84.5l5.5 5.5 11-11.5" fill="none" stroke="#3c096c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-</symbol>
-</defs>
-</svg>
+<div class="splash" id="splash" role="dialog" aria-label="Abertura Feira Certa" hidden>
+  <div class="splash-stage">
+    <div class="splash-emblem" data-video-slot="intro">
+      <div class="splash-aura" aria-hidden="true"></div>
+      <div class="splash-media">
+        <img src="icons/mascote-logo.webp" alt="Feira Certa" width="288" height="288">
+        <div class="splash-sheen" aria-hidden="true"></div>
+      </div>
+      <svg class="splash-fx" viewBox="0 0 280 280" aria-hidden="true">
+        <defs>
+          <linearGradient id="spRib" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f43f5e"/>
+            <stop offset="50%" stop-color="#dc2626"/>
+            <stop offset="100%" stop-color="#fda4af"/>
+          </linearGradient>
+          <linearGradient id="spWing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd"/>
+            <stop offset="55%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </linearGradient>
+        </defs>
+        <path class="sp-ribbon" d="M36 184 C10 112, 54 32, 140 24 C226 16, 268 96, 246 176"/>
+        <path class="sp-petal p1" d="M0 0 C5 -7, 13 -5, 14 2 C9 7, 2 7, 0 0Z" fill="#fbcfe8"/>
+        <path class="sp-petal p2" d="M0 0 C5 -7, 13 -5, 14 2 C9 7, 2 7, 0 0Z" fill="#f9a8d4"/>
+        <path class="sp-petal p3" d="M0 0 C4 -6, 11 -4, 12 2 C8 6, 2 6, 0 0Z" fill="#fce7f3"/>
+        <path class="sp-petal p4" d="M0 0 C4 -6, 11 -4, 12 2 C8 6, 2 6, 0 0Z" fill="#fbcfe8"/>
+        <g class="sp-bfly b1">
+          <g class="wl"><path d="M12 12 C6 2, 0 4, 2 11 C3 15, 8 15, 12 12Z" fill="url(#spWing)"/><path d="M12 12 C8 14, 4 19, 8 21 C11 22, 12 17, 12 12Z" fill="#7dd3fc"/></g>
+          <g class="wr"><path d="M12 12 C18 2, 24 4, 22 11 C21 15, 16 15, 12 12Z" fill="url(#spWing)"/><path d="M12 12 C16 14, 20 19, 16 21 C13 22, 12 17, 12 12Z" fill="#7dd3fc"/></g>
+          <ellipse cx="12" cy="13" rx="1.1" ry="4.2" fill="#e0f2fe"/>
+        </g>
+        <g class="sp-bfly b2">
+          <g class="wl"><path d="M12 12 C6 2, 0 4, 2 11 C3 15, 8 15, 12 12Z" fill="url(#spWing)"/><path d="M12 12 C8 14, 4 19, 8 21 C11 22, 12 17, 12 12Z" fill="#7dd3fc"/></g>
+          <g class="wr"><path d="M12 12 C18 2, 24 4, 22 11 C21 15, 16 15, 12 12Z" fill="url(#spWing)"/><path d="M12 12 C16 14, 20 19, 16 21 C13 22, 12 17, 12 12Z" fill="#7dd3fc"/></g>
+          <ellipse cx="12" cy="13" rx="1.1" ry="4.2" fill="#e0f2fe"/>
+        </g>
+        <path class="sp-star" style="--d:.35s" d="M44 74 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z" fill="#fde68a"/>
+        <path class="sp-star" style="--d:.75s" d="M236 70 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z" fill="#7dd3fc"/>
+        <path class="sp-star" style="--d:.55s" d="M222 214 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2Z" fill="#fde68a"/>
+        <path class="sp-star" style="--d:.95s" d="M56 206 l1.8 4 4 1.8 -4 1.8 -1.8 4 -1.8 -4 -4 -1.8 4 -1.8Z" fill="#bae6fd"/>
+      </svg>
+    </div>
+    <div class="splash-tag">
+      <div class="hg">
+        <svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 2h12L9.4 11 14 20H2l4.6-9Z" fill="#dc2626" stroke="#fde68a" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </div>
+      <p>Sua lista sem sustos no caixa</p>
+    </div>
+  </div>
+  <span class="splash-skip">Toque para entrar</span>
+</div>
 
 <header>
   <div class="wrap">
     <div class="top">
       <div class="brand">
-        <svg aria-hidden="true"><use href="#logo"/></svg>
+        <button type="button" class="logo-btn" id="logobtn" aria-label="Feira Certa — tocar para ver a animação de abertura" title="Tocar para rever a animação">
+          <img src="icons/mascote-128.webp" alt="" width="60" height="60">
+        </button>
         <div><h1>Feira Certa</h1><p>A lista da feira com o preço antes de sair de casa</p></div>
       </div>
       <div class="seg" id="lojas" role="group" aria-label="Loja"></div>
@@ -492,7 +571,7 @@ function render(){
   $('demo').hidden=S===R;
   const items=Object.values(S.items).sort((a,b)=>a.criado-b.criado);
   if(!items.length){
-    $('lista').innerHTML=`<div class="empty"><svg><use href="#logo"/></svg><h3>Lista vazia</h3><p>Digite um produto acima ou toque nos atalhos.<br>Quer ver como fica cheia?</p><button class="btn" id="verdemo">Ver um exemplo</button></div>`;
+    $('lista').innerHTML=`<div class="empty"><img src="icons/mascote-logo.webp" alt="Feira Certa" width="144" height="144" class="empty-logo"><h3>Lista vazia</h3><p>Digite um produto acima ou toque nos atalhos.<br>Quer ver como fica cheia?</p><button class="btn" id="verdemo">Ver um exemplo</button></div>`;
   }else{
     const g={};items.forEach(i=>(g[i.cat]=g[i.cat]||[]).push(i));
     $('lista').innerHTML=ORD.filter(c=>g[c]).map(c=>`<div class="cat">${c}</div>`+g[c].sort((a,b)=>a.feito-b.feito).map(rowHtml).join('')).join('');
@@ -889,6 +968,38 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceW
 
 /* exportar como Markdown */
 addEventListener('claude:export',e=>e.detail.setRows('#lista',Object.values(S.items).map(i=>({Item:i.nome,Quantidade:i.qtd+(i.un?' '+i.un:''),Categoria:i.cat,...Object.fromEntries(lojasCmp().map(l=>{const p=preco(i.nome,l.id);return['Preço '+l.nome,p?brl(p.valor*mult(i)):'']})),Pego:i.feito?'sim':'não'}))));
+
+/* tela de abertura animada + easter egg ao tocar na logo */
+let spT1=null,spT2=null;
+function fecharSplash(){
+  const sp=$('splash');if(!sp||sp.hidden)return;
+  clearTimeout(spT1);clearTimeout(spT2);
+  sp.classList.add('out');
+  spT2=setTimeout(()=>{sp.hidden=true;sp.classList.remove('out')},500);
+}
+function abrirSplash(manual){
+  const sp=$('splash');if(!sp)return;
+  clearTimeout(spT1);clearTimeout(spT2);
+  // reinicia animações CSS/SVG limpo quando o easter egg é acionado
+  if(manual){
+    const stage=sp.firstElementChild;
+    sp.hidden=false;sp.classList.remove('out');
+    stage.replaceWith(stage.cloneNode(true));
+  }else{
+    sp.hidden=false;sp.classList.remove('out');
+  }
+  const dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1100:2500;
+  spT1=setTimeout(fecharSplash,dur);
+}
+$('splash').addEventListener('click',fecharSplash);
+addEventListener('keydown',e=>{if(!$('splash').hidden&&(e.key==='Escape'||e.key==='Enter'||e.key===' '))fecharSplash()});
+$('logobtn').addEventListener('click',()=>abrirSplash(true));
+try{
+  if(!sessionStorage.getItem('fc_splash')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    sessionStorage.setItem('fc_splash','1');
+    abrirSplash(false);
+  }
+}catch(e){abrirSplash(false)}
 
 setFonte('panfleto');
 montarLojas();
