@@ -57,6 +57,18 @@ function mergeLojas(a = [], b = [], del = {}) {
   return [...m.values()].slice(0, 30);
 }
 
+function mergeAlertas(a = [], b = [], del = {}) {
+  const m = new Map();
+  for (const x of [...a, ...b]) {
+    if (!x || !x.id || !x.nome) continue;
+    const t = x.mod || x.criado || 1;
+    if ((del['a:' + x.id] || 0) >= t) continue;
+    const cur = m.get(x.id);
+    if (!cur || t >= (cur.mod || cur.criado || 0)) m.set(x.id, x);
+  }
+  return [...m.values()].slice(0, 30);
+}
+
 function mergeMembros(a = {}, b = {}) {
   const out = {};
   const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
@@ -90,6 +102,7 @@ function mergeSync(prev, next) {
     hist: mergeHist(p.hist, n.hist, del),
     modelos: mergeModelos(p.modelos, n.modelos, del),
     lojas: mergeLojas(p.lojas, n.lojas, del),
+    alertas: mergeAlertas(p.alertas, n.alertas, del),
     membros: mergeMembros(p.membros, n.membros),
     meta,
     metaAt,

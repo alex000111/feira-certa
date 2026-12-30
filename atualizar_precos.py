@@ -157,15 +157,19 @@ def buscar_atacadao(agora):
     """Busca preços públicos de itens essenciais da feira no catálogo online do Atacadão."""
     termos = [
         "arroz", "feijao", "cafe", "acucar", "oleo soja", "azeite", "leite integral",
-        "flocao", "macarrao", "farinha mandioca", "margarina", "biscoito",
-        "frango", "carne", "sabao po", "detergente", "amaciante", "agua sanitaria",
-        "papel higienico", "sabonete", "creme dental", "refrigerante", "molho tomate", "achocolatado"
+        "leite condensado", "creme de leite", "manteiga", "margarina", "queijo", "requeijao", "iogurte",
+        "flocao", "macarrao", "farinha mandioca", "farinha trigo", "aveia", "biscoito", "pao forma",
+        "frango", "carne", "linguica", "salsicha", "charque", "sardinha", "atum",
+        "molho tomate", "milho verde", "maionese", "vinagre", "sal refinado", "tempero",
+        "achocolatado", "refrigerante", "suco", "agua mineral",
+        "sabao po", "lava roupas", "detergente", "amaciante", "agua sanitaria", "desinfetante", "esponja",
+        "papel higienico", "sabonete", "shampoo", "creme dental", "desodorante", "fralda"
     ]
     vistos = {}
     for termo in termos:
         try:
             q = urllib.parse.quote(termo)
-            url = f"https://www.atacadao.com.br/api/catalog_system/pub/products/search?ft={q}&O=OrderByTopSaleDESC&_from=0&_to=9"
+            url = f"https://www.atacadao.com.br/api/catalog_system/pub/products/search?ft={q}&O=OrderByTopSaleDESC&_from=0&_to=8"
             req = urllib.request.Request(url, headers={**UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=15) as r:
                 prods = json.loads(r.read().decode("utf-8", "ignore"))
