@@ -335,6 +335,16 @@ body.has-mbar footer{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px)
 .fam-mem{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:12.5px;font-weight:800}
 .fam-mem img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid #ffc53188}
 .fam-mem.bday-m{border-color:var(--yel);background:var(--hl);color:var(--hlink)}
+.lj-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border:1px solid var(--line);background:var(--soft);border-radius:13px}
+.lj-card b{display:block;font-size:14.5px;line-height:1.2}
+.lj-card small{display:block;font-size:12px;color:var(--mut)}
+.lj-acts{display:flex;gap:5px;align-items:center;flex:none}
+.star-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:16px;display:grid;place-items:center}
+.star-btn[aria-pressed=true]{border-color:var(--yel);color:var(--yel);background:light-dark(#fef9c3,#3a2a04)}
+.of-ext{background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:14px;display:grid;gap:10px}
+.of-ext p{margin:0;font-size:14px;color:var(--mut);line-height:1.4}
+.of-ext .acts{display:flex;gap:8px;flex-wrap:wrap}
+.of-ext a.btn{text-decoration:none}
 
 /* balão de falas do personagem */
 .fala-card{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:13px 15px!important;background:linear-gradient(135deg,var(--card) 0%,light-dark(#f8f1ff,#23163b) 100%)!important;border:1px solid light-dark(#dfc9f8,#4c3474)!important;position:relative;overflow:hidden}
@@ -546,6 +556,7 @@ dialog h3{font-size:23px;margin-bottom:8px}
     <div class="bar2">
       <button type="button" class="chip prof-btn" id="profbtn" aria-label="Editar perfil e trocar personagem"><img id="profav" src="icons/mascote-128.webp" alt=""><span id="proftxt">Meu perfil</span></button>
       <button type="button" class="chip sync-btn" id="syncbtn" aria-label="Sincronizar lista e preços com a família"><i></i><span id="sync">Salvo neste aparelho</span><small id="synctag">· Família</small></button>
+      <button type="button" class="chip sync-btn" id="ljbtn" aria-label="Gerenciar supermercados">+ Mercados</button>
       <span class="chip" id="encchip" hidden><i style="background:#34d399"></i><span id="encst"></span></span>
     </div>
   </div>
@@ -785,6 +796,19 @@ dialog h3{font-size:23px;margin-bottom:8px}
     </div>
   </form>
 </dialog>
+<dialog id="ldlg" aria-labelledby="lt">
+  <h3 id="lt">Supermercados</h3>
+  <p class="note" style="margin-top:0">Cadastre qualquer mercado extra (sincroniza com a família) ou toque na estrela ★ para fixar até 3 lojas no topo do app.</p>
+  <form id="ljf" style="display:grid;gap:8px;margin:12px 0">
+    <div class="two" style="margin:0">
+      <div><label for="lj_nome">Nome do mercado</label><input class="f" id="lj_nome" placeholder="Ex.: Mercadinho Janga" maxlength="36"></div>
+      <div><label for="lj_sub">Bairro ou cidade</label><input class="f" id="lj_sub" placeholder="Ex.: Paulista / Recife" maxlength="36"></div>
+    </div>
+    <button class="btn sm" type="submit">+ Adicionar mercado</button>
+  </form>
+  <div id="ljlist" style="display:grid;gap:7px;max-height:290px;overflow:auto;padding-right:2px"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn alt sm" id="lx">Fechar</button></div>
+</dialog>
 <dialog id="hdlg" aria-labelledby="ht">
   <h3 id="ht">Como funciona</h3>
   <dl class="help">
@@ -815,18 +839,48 @@ const num=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const DIA=864e5;
 
-// As três de sempre ficam fixas; as outras de Recife e Paulista vêm do precos.json
-const FAV=[{id:'paulista',nome:'Paulista',sub:'Paulista Centro'},{id:'doisirmaos',nome:'Dois Irmãos',sub:'na BR-101'},{id:'varzea',nome:'Várzea',sub:'Av. Afonso Olindense'}];
-let LOJAS=[...FAV];
+// Lojas fixas padrão + grandes redes de Recife/Paulista + unidades do precos.json + mercados da família
+const FAV_DEF=[{id:'paulista',nome:'Paulista',sub:'Novo Atacarejo · Centro',rede:'Novo Atacarejo'},{id:'doisirmaos',nome:'Dois Irmãos',sub:'Novo Atacarejo · BR-101',rede:'Novo Atacarejo'},{id:'varzea',nome:'Várzea',sub:'Novo Atacarejo · Olindense',rede:'Novo Atacarejo'}];
+const REDES_EXTRAS=[
+  {id:'atacadao-paulista',nome:'Atacadão Paulista',sub:'Rod. PE-15 · Paulista',rede:'Atacadão',cidade:'paulista',endereco:'Rod. PE-15, Paulista',url:'https://www.atacadao.com.br/institucional/folhetos'},
+  {id:'atacadao-recife',nome:'Atacadão Recife',sub:'Iputinga / Av. Recife',rede:'Atacadão',cidade:'recife',endereco:'Av. Recife / Iputinga',url:'https://www.atacadao.com.br/institucional/folhetos'},
+  {id:'assai-paulista',nome:'Assaí Paulista',sub:'Rod. BR-101 · Paulista',rede:'Assaí',cidade:'paulista',endereco:'BR-101, Paulista',url:'https://www.assai.com.br/ofertas'},
+  {id:'assai-recife',nome:'Assaí Recife',sub:'Av. Abdias / Recife',rede:'Assaí',cidade:'recife',endereco:'Recife',url:'https://www.assai.com.br/ofertas'},
+  {id:'mix-mateus',nome:'Mix Mateus',sub:'Recife / RMR',rede:'Mix Mateus',cidade:'recife',endereco:'Mix Mateus, Recife',url:'https://ofertasmateus.com/'},
+  {id:'deskontao',nome:'Deskontão',sub:'Recife / BR-101',rede:'Deskontão',cidade:'recife',endereco:'Deskontao Atacado',url:'https://deskontao.com.br/'},
+  {id:'extrabom',nome:'Extrabom / Recibom',sub:'Recife / Olinda',rede:'Extrabom',cidade:'recife',endereco:'Recibom Extrabom',url:'https://recibom.com.br/tabloide/'},
+  {id:'carrefour',nome:'Carrefour',sub:'Recife / Torre',rede:'Carrefour',cidade:'recife',endereco:'Carrefour Recife',url:'https://www.carrefour.com.br/nossas-lojas'},
+  {id:'atakarejo',nome:'Atakarejo',sub:'Atacarejo',rede:'Atakarejo',cidade:'recife',endereco:'Atakarejo',url:'https://atakarejo.com.br/'}
+];
+let favIds=['paulista','doisirmaos','varzea'];
+try{const f=JSON.parse(localStorage.getItem('feiracerta.v1.favs')||'null');if(Array.isArray(f)&&f.length)favIds=f.slice(0,3)}catch(e){}
+let LOJAS=[...FAV_DEF,...REDES_EXTRAS];
 function montarLojas(){
-  const out=FAV.map(f=>({...f,cidade:ENC?.lojas?.[f.id]?.cidade,endereco:ENC?.lojas?.[f.id]?.endereco||''}));
-  for(const[id,l]of Object.entries(ENC?.lojas||{}))if(!FAV.some(f=>f.id===id))out.push({id,nome:l.nome,sub:l.cidade==='paulista'?'Paulista':'Recife',cidade:l.cidade,endereco:l.endereco||''});
-  LOJAS=out;
+  const m=new Map();
+  const put=(o)=>{if(!o||!o.id)return;const prev=m.get(o.id)||{};m.set(o.id,{...prev,...o})};
+  FAV_DEF.forEach(put);
+  REDES_EXTRAS.forEach(put);
+  for(const[id,l]of Object.entries(ENC?.lojas||{})){
+    const prev=m.get(id);
+    put({id,nome:prev?.nome||l.nome,sub:prev?.sub||(l.rede&&l.rede!=='Novo Atacarejo'?l.rede:(l.cidade==='paulista'?'Novo Atacarejo · Paulista':'Novo Atacarejo · Recife')),rede:l.rede||prev?.rede||'Novo Atacarejo',cidade:l.cidade||prev?.cidade||'recife',endereco:l.endereco||prev?.endereco||'',url:prev?.url||''});
+  }
+  (R?.lojas||[]).forEach(l=>put({id:l.id,nome:l.nome,sub:l.sub||'Mercado da família',rede:'Meus mercados',cidade:'custom',endereco:l.sub||'',custom:true}));
+  const all=[...m.values()];
+  const favs=favIds.map(id=>m.get(id)).filter(Boolean);
+  for(const f of FAV_DEF)if(favs.length<3&&!favs.some(x=>x.id===f.id))favs.push(m.get(f.id));
+  const favSet=new Set(favs.map(x=>x.id));
+  LOJAS=[...favs,...all.filter(x=>!favSet.has(x.id))];
 }
-// lojas que entram na comparação: as três fixas + a escolhida, se for outra
-const lojasCmp=()=>LOJAS.filter((l,k)=>k<FAV.length||l.id===loja);
+// lojas que entram na comparação: as 3 fixas + a atual + outras que já tenham preço anotado (máx 5)
+function lojasCmp(){
+  const ids=new Set(LOJAS.slice(0,3).map(l=>l.id));
+  ids.add(loja);
+  for(const p of Object.values(S.prices||{}))if(ids.size<5)ids.add(p.loja);
+  return LOJAS.filter(l=>ids.has(l.id));
+}
+const lojaObj=id=>LOJAS.find(l=>l.id===id)||null;
 const mult=i=>i.un==='fardo'?i.qtd*(i.fardo||10):i.qtd;
-const lojaNome=id=>(LOJAS.find(l=>l.id===id)||{}).nome||id;
+const lojaNome=id=>(lojaObj(id)||{}).nome||id;
 const FONTE={encarte:'oferta do encarte',panfleto:'panfleto',nota:'nota fiscal',gondola:'gôndola',manual:'lançado à mão'};
 const CATS=[
  ['Hortifrúti','tomate cebola alho batata banana maca laranja limao alface cenoura fruta verdura coentro cheiro-verde macaxeira inhame mamao abacaxi melancia ovo ovos pimentao chuchu jerimum abobora'],
@@ -850,7 +904,7 @@ const MODELOS_BASE=[
   {id:'_mes',fixo:true,nome:'Feira do mês',itens:[['Arroz',2,'pct'],['Feijão',4,'kg'],['Café',3,''],['Açúcar',3,'kg'],['Óleo',2,''],['Flocão',4,''],['Macarrão',3,'pct'],['Leite',12,'l'],['Ovos',2,''],['Frango',4,'kg'],['Carne',2,'kg'],['Tomate',2,'kg'],['Cebola',2,'kg'],['Batata',2,'kg'],['Sabão em pó',1,''],['Detergente',3,''],['Água sanitária',2,''],['Papel higiênico',1,'pct'],['Sabonete',4,''],['Creme dental',2,'']]},
   {id:'_churrasco',fixo:true,nome:'Churrasco',itens:[['Carne',3,'kg'],['Frango',2,'kg'],['Linguiça',2,'kg'],['Pão de alho',2,'pct'],['Farinha',1,'kg'],['Tomate',1,'kg'],['Cebola',1,'kg'],['Refrigerante',3,''],['Cerveja',1,'fardo']]}
 ];
-let R={items:{},prices:{},hist:[],modelos:[],membros:{},meta:null,metaAt:0,del:{}},D=null,S=R;
+let R={items:{},prices:{},hist:[],modelos:[],lojas:[],membros:{},meta:null,metaAt:0,del:{}},D=null,S=R;
 let fotoVal=null,loja='paulista',mercado=false,editing=null,lastDel=null,fonteImp='panfleto';
 let famCode=localStorage.getItem(KEY+'.fam')||'',famUlt=0,syncTimer=null,syncBusy=false;
 /* perfil do usuário (nome, nascimento/idade, sexo e personagem) */
@@ -871,9 +925,9 @@ function ehAniversario(nasc){
   const [,m,d]=nasc.split('-').map(Number),h=new Date();
   return h.getMonth()+1===m&&h.getDate()===d;
 }
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.items){R=S={items:d.items||{},prices:d.prices||{},hist:d.hist||[],modelos:d.modelos||[],membros:d.membros||{},meta:d.meta??null,metaAt:d.metaAt||0,del:d.del||{}};loja=d.loja||loja;mercado=!!d.mercado}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.items){R=S={items:d.items||{},prices:d.prices||{},hist:d.hist||[],modelos:d.modelos||[],lojas:d.lojas||[],membros:d.membros||{},meta:d.meta??null,metaAt:d.metaAt||0,del:d.del||{}};loja=d.loja||loja;mercado=!!d.mercado}}catch(e){}
 const save=(semSync)=>{if(S!==R)return;try{localStorage.setItem(KEY,JSON.stringify({...R,loja,mercado}))}catch(e){$('sync').textContent='Não consegui salvar neste aparelho'}if(!semSync)agendarSync()};
-const savePref=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');localStorage.setItem(KEY,JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,modelos:R.modelos,membros:R.membros,meta:R.meta,metaAt:R.metaAt,del:R.del,...d,loja,mercado}))}catch(e){}};
+const savePref=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');localStorage.setItem(KEY,JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,modelos:R.modelos,lojas:R.lojas,membros:R.membros,meta:R.meta,metaAt:R.metaAt,del:R.del,...d,loja,mercado}))}catch(e){}};
 const marcarDel=k=>{if(S===R){R.del=R.del||{};R.del[k]=Date.now()}};
 
 const priceId=(nome,l)=>slug(nome)+'--'+l;
@@ -951,10 +1005,16 @@ const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3
 function render(){
   const ae=document.activeElement;
   if(ae&&ae.classList&&ae.classList.contains('pin'))return;
-  const outras=LOJAS.slice(FAV.length),fora=!FAV.some(f=>f.id===loja);
-  $('lojas').innerHTML=FAV.map(l=>`<button data-l="${l.id}" aria-pressed="${l.id===loja}">${l.nome}<small>${l.sub}</small></button>`).join('')+
-    (outras.length?`<select id="outras" aria-label="Outras lojas" class="${fora?'on':''}"><option value="">Outras lojas…</option>${['recife','paulista'].map(c=>`<optgroup label="${c==='recife'?'Recife':'Paulista'}">${outras.filter(l=>l.cidade===c).map(l=>`<option value="${l.id}"${l.id===loja?' selected':''}>${esc(l.nome)}</option>`).join('')}</optgroup>`).join('')}</select>`:'');
-  $('imploja').innerHTML=LOJAS.map(l=>`<option value="${l.id}"${l.id===loja?' selected':''}>${l.nome}</option>`).join('');
+  const fixas=LOJAS.slice(0,3),outras=LOJAS.slice(3),fora=!fixas.some(f=>f.id===loja);
+  const grps=[
+    ['Outras redes (Assaí, Atacadão, Mix Mateus…)',outras.filter(l=>l.rede&&l.rede!=='Novo Atacarejo'&&!l.custom)],
+    ['Meus mercados',outras.filter(l=>l.custom)],
+    ['Novo Atacarejo · Paulista',outras.filter(l=>(!l.rede||l.rede==='Novo Atacarejo')&&l.cidade==='paulista')],
+    ['Novo Atacarejo · Recife',outras.filter(l=>(!l.rede||l.rede==='Novo Atacarejo')&&l.cidade==='recife')]
+  ].filter(g=>g[1].length);
+  $('lojas').innerHTML=fixas.map(l=>`<button data-l="${l.id}" aria-pressed="${l.id===loja}">${esc(l.nome)}<small>${esc(l.sub)}</small></button>`).join('')+
+    `<select id="outras" aria-label="Outras lojas e redes" class="${fora?'on':''}"><option value="">Outras lojas…</option>${grps.map(([t,xs])=>`<optgroup label="${t}">${xs.map(l=>`<option value="${l.id}"${l.id===loja?' selected':''}>${esc(l.nome)}</option>`).join('')}</optgroup>`).join('')}<option value="__gerenciar__">+ Cadastrar / gerenciar mercados…</option></select>`;
+  $('imploja').innerHTML=LOJAS.map(l=>`<option value="${l.id}"${l.id===loja?' selected':''}>${esc(l.nome)}</option>`).join('');
   $('mercado').setAttribute('aria-pressed',mercado);
   $('demo').hidden=S===R;
   const items=Object.values(S.items).sort((a,b)=>a.criado-b.criado);
@@ -1082,19 +1142,33 @@ function tabela(){
 
 let oMax=4;
 function ofertas(){
-  const ps=encValidos(loja);const sel=$('oenc'),cur=sel.value;
+  const ps=encValidos(loja),lj=lojaObj(loja);const sel=$('oenc'),cur=sel.value;
   const encs=[...new Set(ps.map(p=>p.encarte))];
   sel.innerHTML='<option value="">Todos os encartes</option>'+encs.map(e=>`<option${e===cur?' selected':''}>${esc(e)}</option>`).join('');
-  if(!ENC){$('olist').innerHTML='<p class="note">As ofertas aparecem aqui quando o app estiver hospedado com a atualização automática.</p>';$('omais').hidden=true;return}
+  if(!ps.length){
+    $('omais').hidden=true;
+    const link=lj?.url?`<a class="btn sm" href="${lj.url}" target="_blank" rel="noopener">Abrir encarte oficial de ${esc(lj.nome)} ↗</a>`:'';
+    $('olist').innerHTML=`<div class="of-ext"><p><b>${esc(lj?.nome||lojaNome(loja))}</b> não libera encarte automático em formato aberto — mas você pode abrir o folheto oficial e jogar o print ou o QR Code da nota fiscal direto aqui para comparar preços com as outras redes!</p><div class="acts">${link}<button type="button" class="btn alt sm" data-ofact="pan">Ler print do panfleto</button><button type="button" class="btn alt sm" data-ofact="qr">Ler QR code da nota</button></div></div>`;
+    return;
+  }
   const q=norm($('obusca').value);
   const rows=ps.filter(p=>(!sel.value||p.encarte===sel.value)&&(!q||norm(p.nome+' '+p.tamanho).includes(q)));
-  $('olist').innerHTML=rows.length?rows.slice(0,oMax).map((p,k)=>`<div class="of"><div><b>${esc(p.nome)}</b><small>${esc([p.tamanho,p.un==='kg'?'o kg':'','até '+new Date(p.validade).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})].filter(Boolean).join(' · '))}</small></div><strong>${brl(p.valor)}</strong><button class="add1" data-of="${esc((p.nome+' '+p.tamanho).trim())}" aria-label="Pôr ${esc(p.nome)} na lista">+</button></div>`).join(''):'<p class="note">Nenhuma oferta encontrada.</p>';
+  $('olist').innerHTML=rows.length?rows.slice(0,oMax).map((p,k)=>`<div class="of"><div><b>${esc(p.nome)}</b><small>${esc([p.tamanho,p.un==='kg'?'o kg':'','até '+new Date(p.validade).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})].filter(Boolean).join(' · '))}</small></div><strong>${brl(p.valor)}</strong><button class="add1" data-of="${esc((p.nome+' '+p.tamanho).trim())}" aria-label="Pôr ${esc(p.nome)} na lista">+</button></div>`).join(''):'<p class="note">Nenhuma oferta encontrada com esse filtro.</p>';
   $('omais').hidden=rows.length<=oMax;$('omais').textContent=`Mostrar mais (${Math.max(0,rows.length-oMax)} restantes)`;
 }
 $('obusca').addEventListener('input',()=>{oMax=4;ofertas()});
 $('oenc').addEventListener('change',()=>{oMax=4;ofertas()});
 $('omais').addEventListener('click',()=>{oMax+=8;ofertas()});
-$('olist').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(b)pedirQtd(b.dataset.of)});
+$('olist').addEventListener('click',e=>{
+  const a=e.target.closest('[data-ofact]');
+  if(a){
+    $('imploja').value=loja;
+    if(a.dataset.ofact==='pan'){setFonte('panfleto');$('panf').click()}
+    else{setFonte('nota');$('qrf').click()}
+    return;
+  }
+  const b=e.target.closest('[data-of]');if(b)pedirQtd(b.dataset.of);
+});
 addEventListener('visibilitychange',()=>{if(!document.hidden&&(!ENC||Date.now()-(ENC.lido||0)>36e5))carregarEncartes()});
 
 /* ---------- ações ---------- */
@@ -1211,7 +1285,58 @@ $('qok').addEventListener('click',()=>{
 });
 $('qqtd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qok').click()}});
 $('lojas').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;loja=b.dataset.l;savePref();render()});
-$('lojas').addEventListener('change',e=>{if(e.target.id==='outras'&&e.target.value){loja=e.target.value;savePref();render();toast('Loja: '+lojaNome(loja))}});
+$('lojas').addEventListener('change',e=>{
+  if(e.target.id!=='outras'||!e.target.value)return;
+  if(e.target.value==='__gerenciar__'){e.target.value='';abrirLojas();return}
+  loja=e.target.value;savePref();render();toast('Loja: '+lojaNome(loja));
+});
+/* gerenciar supermercados e favoritas */
+function renderLojasDlg(){
+  const favSet=new Set(LOJAS.slice(0,3).map(l=>l.id));
+  $('ljlist').innerHTML=LOJAS.map(l=>{
+    const isFav=favSet.has(l.id),hasEnc=encValidos(l.id).length>0;
+    return`<div class="lj-card"><div><b>${esc(l.nome)}</b><small>${esc(l.sub)}${hasEnc?' · ofertas automáticas':''}</small></div><div class="lj-acts"><button type="button" class="star-btn" data-fav="${l.id}" aria-pressed="${isFav}" title="${isFav?'Fixada no topo':'Fixar no topo'}">${isFav?'★':'☆'}</button><button type="button" class="btn alt sm" data-pick="${l.id}">Usar</button>${l.custom?`<button type="button" class="x" data-ldel="${l.id}" aria-label="Remover mercado">×</button>`:''}</div></div>`;
+  }).join('');
+}
+function abrirLojas(){renderLojasDlg();$('ldlg').showModal?$('ldlg').showModal():$('ldlg').setAttribute('open','')}
+const fecharLojas=()=>$('ldlg').close?$('ldlg').close():$('ldlg').removeAttribute('open');
+$('ljbtn').addEventListener('click',abrirLojas);
+$('lx').addEventListener('click',fecharLojas);
+$('ljf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=$('lj_nome').value.trim(),sub=$('lj_sub').value.trim()||'Mercado da família';
+  if(nome.length<2)return toast('Digite o nome do supermercado');
+  const id='c-'+slug(nome);
+  if(LOJAS.some(x=>x.id===id))return toast('Esse mercado já está na lista');
+  R.lojas=[...(R.lojas||[]),{id,nome,sub,criado:Date.now(),mod:Date.now()}];
+  $('lj_nome').value='';$('lj_sub').value='';
+  loja=id;montarLojas();save();savePref();renderLojasDlg();render();
+  toast(`${nome} adicionado e selecionado!`);
+});
+$('ljlist').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pick){loja=b.dataset.pick;savePref();fecharLojas();render();toast('Loja: '+lojaNome(loja));return}
+  if(b.dataset.fav){
+    const id=b.dataset.fav;
+    if(favIds.includes(id)){
+      if(favIds.length<=1)return toast('Mantenha pelo menos 1 loja fixa no topo');
+      favIds=favIds.filter(x=>x!==id);
+    }else{
+      favIds=[id,...favIds.filter(x=>x!==id)].slice(0,3);
+    }
+    try{localStorage.setItem('feiracerta.v1.favs',JSON.stringify(favIds))}catch(err){}
+    montarLojas();renderLojasDlg();render();
+    return;
+  }
+  if(b.dataset.ldel){
+    const id=b.dataset.ldel;
+    R.lojas=(R.lojas||[]).filter(x=>x.id!==id);marcarDel('l:'+id);
+    favIds=favIds.filter(x=>x!==id);
+    if(loja===id)loja='paulista';
+    montarLojas();save();savePref();renderLojasDlg();render();
+    toast('Mercado removido');
+  }
+});
 $('mercado').addEventListener('click',()=>{mercado=!mercado;savePref();render();if(mercado)toast('Modo mercado: ao marcar um item, confirme o preço da gôndola')});
 $('nova').addEventListener('click',()=>{
   const items=Object.values(S.items);if(!items.length)return toast('A lista está vazia');
@@ -1417,8 +1542,21 @@ function prevImp(){
   $('impprev').innerHTML=r.length?`<div class="prev">${r.map(x=>`<div><span>${esc(x.nome)}</span><b>${brl(x.valor)}</b></div>`).join('')}</div>`:($('imptxt').value.trim()?'<p class="note">Não achei preços nesse texto. Confira se cada linha termina com o valor, tipo 12,90.</p>':'');
   return r;
 }
+function detectarLojaTexto(t){
+  const s=norm(t||'').toUpperCase();
+  if(/ASSAI|SENDAS/.test(s))return/PAULISTA/.test(s)?'assai-paulista':'assai-recife';
+  if(/ATACADAO/.test(s))return/PAULISTA|PE.?15/.test(s)?'atacadao-paulista':'atacadao-recife';
+  if(/MATEUS/.test(s))return'mix-mateus';
+  if(/DESKONTAO/.test(s))return'deskontao';
+  if(/EXTRABOM|RECIBOM/.test(s))return'extrabom';
+  if(/CARREFOUR/.test(s))return'carrefour';
+  if(/ATAKAREJO/.test(s))return'atakarejo';
+  const custom=(R.lojas||[]).find(x=>s.includes(norm(x.nome).toUpperCase()));
+  if(custom)return custom.id;
+  return LOJAS.find(x=>x.endereco&&norm(x.endereco).toUpperCase().split(/[ ,]+/).filter(w=>w.length>4&&!/AVENIDA|RECIFE|PAULISTA/.test(w)).slice(0,2).every(w=>s.includes(w)))?.id||(/DOIS\s*IRM|RECUPERACAO/.test(s)?'doisirmaos':/OLIDENSE|VARZEA/.test(s)?'varzea':/PAULISTA/.test(s)?'paulista':null);
+}
 $('imptxt').addEventListener('input',()=>{prevImp();
-  if(fonteImp==='nota'){const t=$('imptxt').value;const l=/dois\s*irm/i.test(t)?'doisirmaos':/paulista/i.test(t)?'paulista':null;if(l&&$('imploja').value!==l){$('imploja').value=l;toast('Loja da nota: '+lojaNome(l))}}});
+  if(fonteImp==='nota'){const l=detectarLojaTexto($('imptxt').value);if(l&&$('imploja').value!==l){$('imploja').value=l;toast('Loja da nota: '+lojaNome(l))}}});
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('sem internet'));document.head.append(s)})}
 async function lerQR(file){
   const bmp=await createImageBitmap(file);
@@ -1444,8 +1582,7 @@ async function notaAuto(u){
   try{
     const r=await fetch(NOTA_API+'?url='+encodeURIComponent(u)),n=await r.json();
     if(!r.ok||!n.itens||!n.itens.length)throw new Error(n.erro||'sem itens');
-    const sa=t=>norm(t||'').toUpperCase(),end=sa(n.loja+' '+n.endereco);
-    const l=LOJAS.find(x=>x.endereco&&sa(x.endereco).split(/[ ,]+/).filter(w=>w.length>4&&!/AVENIDA|RECIFE/.test(w)).slice(0,2).every(w=>end.includes(w)))?.id||(/DOIS\s*IRM|RECUPERACAO/.test(end)?'doisirmaos':/OLIDENSE|VARZEA/.test(end)?'varzea':/PAULISTA/.test(end)?'paulista':null);
+    const l=detectarLojaTexto(n.loja+' '+n.endereco);
     if(l)$('imploja').value=l;
     $('imptxt').value=n.itens.map(i=>i.nome+' '+i.unit.toFixed(2).replace('.',',')).join('\n');prevImp();
     const dt=n.data?new Date(n.data).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'';
@@ -1550,12 +1687,13 @@ function atualizarSyncUI(msg){
 }
 function aplicarRemoto(data){
   if(!data||S!==R)return false;
-  const antes=JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,modelos:R.modelos,membros:R.membros,meta:R.meta});
+  const antes=JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,modelos:R.modelos,lojas:R.lojas,membros:R.membros,meta:R.meta});
   R.items=data.items||{};R.prices=data.prices||{};R.hist=data.hist||[];R.modelos=data.modelos||[];
-  R.membros=data.membros||{};R.meta=data.meta??null;R.metaAt=data.metaAt||0;R.del=data.del||{};
+  R.lojas=data.lojas||[];R.membros=data.membros||{};R.meta=data.meta??null;R.metaAt=data.metaAt||0;R.del=data.del||{};
+  montarLojas();
   save(true);
   verificarAniversarios();
-  const depois=JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,modelos:R.modelos,membros:R.membros,meta:R.meta});
+  const depois=JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,modelos:R.modelos,lojas:R.lojas,membros:R.membros,meta:R.meta});
   return antes!==depois;
 }
 async function syncPush(silencioso){
@@ -1564,7 +1702,7 @@ async function syncPush(silencioso){
   syncBusy=true;
   if(perfil.nome){R.membros=R.membros||{};R.membros[perfil.id]={nome:perfil.nome,avatar:perfil.avatar,nasc:perfil.nasc||'',visto:Date.now()}}
   try{
-    const r=await fetch(NOTA_API+'/sync/'+encodeURIComponent(famCode),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,modelos:R.modelos,membros:R.membros,meta:R.meta,metaAt:R.metaAt,del:R.del})});
+    const r=await fetch(NOTA_API+'/sync/'+encodeURIComponent(famCode),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:R.items,prices:R.prices,hist:R.hist,modelos:R.modelos,lojas:R.lojas,membros:R.membros,meta:R.meta,metaAt:R.metaAt,del:R.del})});
     const j=await r.json();
     if(!r.ok||!j.ok)throw new Error(j.erro||'erro');
     famUlt=Date.now();

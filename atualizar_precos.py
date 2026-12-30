@@ -153,6 +153,47 @@ def ler_pdf(dados):
     return [i for i in itens if 0.2 <= i["valor"] <= 3000]
 
 
+def buscar_atacadao(agora):
+    """Busca preços públicos de itens essenciais da feira no catálogo online do Atacadão."""
+    termos = [
+        "arroz", "feijao", "cafe", "acucar", "oleo soja", "azeite", "leite integral",
+        "flocao", "macarrao", "farinha mandioca", "margarina", "biscoito",
+        "frango", "carne", "sabao po", "detergente", "amaciante", "agua sanitaria",
+        "papel higienico", "sabonete", "creme dental", "refrigerante", "molho tomate", "achocolatado"
+    ]
+    vistos = {}
+    for termo in termos:
+        try:
+            q = urllib.parse.quote(termo)
+            url = f"https://www.atacadao.com.br/api/catalog_system/pub/products/search?ft={q}&O=OrderByTopSaleDESC&_from=0&_to=9"
+            req = urllib.request.Request(url, headers={**UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                prods = json.loads(r.read().decode("utf-8", "ignore"))
+        except Exception as err:
+            print(f"Atacadão ({termo}) falhou:", err, file=sys.stderr)
+            continue
+        for p in (prods if isinstance(prods, list) else []):
+            nome_raw = limpar_texto(p.get("productName") or "", cortar_fim=True)
+            if not nome_raw or len(nome_raw) < 3:
+                continue
+            itens_sku = p.get("items") or []
+            if not itens_sku:
+                continue
+            sellers = itens_sku[0].get("sellers") or []
+            if not sellers:
+                continue
+            co = sellers[0].get("commertialOffer") or {}
+            preco = co.get("Price")
+            if not isinstance(preco, (int, float)) or not (0.2 <= preco <= 3000):
+                continue
+            un_raw = (itens_sku[0].get("measurementUnit") or "").lower()
+            un = "kg" if un_raw == "kg" else "un"
+            chave = nome_raw.lower()
+            if chave not in vistos or preco < vistos[chave]["valor"]:
+                vistos[chave] = {"nome": nome_raw, "tamanho": "", "un": un, "valor": round(float(preco), 2)}
+    return sorted(vistos.values(), key=lambda x: x["nome"])
+
+
 def main():
     agora = datetime.now(BRT)
     pdfs = {}
@@ -180,8 +221,24 @@ def main():
                     saida["encartes"][arq] = {"descricao": e["descricao"], "inicio": ini.isoformat(), "validade": fim.isoformat(),
                                               "produtos": sorted(pdfs[arq], key=lambda p: p["nome"])}
                 usados.append(arq)
-            saida["lojas"][idapp] = {"nome": nome, "cidade": cidade, "endereco": lj.get("endereco", ""), "encartes": usados}
+            saida["lojas"][idapp] = {"nome": nome, "rede": "Novo Atacarejo", "cidade": cidade, "endereco": lj.get("endereco", ""), "encartes": usados}
             print(f"{nome}: {len(usados)} encartes")
+
+    # Atacadão (catálogo online de itens essenciais — referência PE)
+    at_prods = buscar_atacadao(agora)
+    if at_prods:
+        fim_at = agora + timedelta(days=3)
+        enc_at = "atacadao/catalogo-online"
+        saida["encartes"][enc_at] = {
+            "descricao": "Catálogo Online Atacadão",
+            "inicio": agora.isoformat(timespec="minutes"),
+            "validade": fim_at.isoformat(timespec="minutes"),
+            "produtos": at_prods,
+        }
+        saida["lojas"]["atacadao-paulista"] = {"nome": "Atacadão Paulista", "rede": "Atacadão", "cidade": "paulista", "endereco": "Rod. PE-15, Paulista", "encartes": [enc_at]}
+        saida["lojas"]["atacadao-recife"] = {"nome": "Atacadão Recife", "rede": "Atacadão", "cidade": "recife", "endereco": "Iputinga / Av. Recife", "encartes": [enc_at]}
+        print(f"Atacadão: {len(at_prods)} produtos")
+
     print(f"{len(saida['encartes'])} encartes diferentes, {sum(len(e['produtos']) for e in saida['encartes'].values())} produtos")
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
